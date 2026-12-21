@@ -1,0 +1,11 @@
+1) H33：B0・HAND・MIXEDLg だけで比べる
+  125% 3つ: B0  0.0%  HAND 99.8%  MIXEDLg  0.2%   4つ: B0  0.0%  HAND 39.0%  MIXEDLg 61.0%
+  150% 3つ: B0  0.0%  HAND 100.0%  MIXEDLg  0.0%   4つ: B0  0.0%  HAND 42.4%  MIXEDLg 57.6%
+  175% 3つ: B0  0.0%  HAND 100.0%  MIXEDLg  0.0%   4つ: B0  0.0%  HAND 46.7%  MIXEDLg 53.3%
+  200% 3つ: B0  0.0%  HAND 34.0%  MIXEDLg 66.0%   4つ: B0  0.0%  HAND  6.4%  MIXEDLg 93.6%
+
+2) H31：割り方を変える（3つの指標）
+  125% 最大で割る: B0  0.0%  HAND 93.6%  HIPF  6.4%  MIXEDF  0.0%   0〜1に: B0  0.0%  HAND 50.2%  HIPF 49.8%  MIXEDF  0.0%
+  150% 最大で割る: B0  0.0%  HAND 92.2%  HIPF  7.8%  MIXEDF  0.0%   0〜1に: B0  0.0%  HAND 49.6%  HIPF 50.4%  MIXEDF  0.0%
+  175% 最大で割る: B0  0.0%  HAND 82.8%  HIPF 17.2%  MIXEDF  0.0%   0〜1に: B0  0.0%  HAND 46.9%  HIPF 53.1%  MIXEDF  0.0%
+  200% 最大で割る: B0  0.0%  HAND  0.0%  HIPF 14.9%  MIXEDF 85.1%   0〜1に: B0  0.0%  HAND  0.0%  HIPF 54.8%  MIXEDF 45.2%

@@ -1,0 +1,26 @@
+全 72 回、保存済み 0 回、残り 72 回
+  60/72
+NOW が AIR1 と同じ: True
+本番  FLOOR30       2454 ppm  NOW との差 +8.4%（+4.9〜+11.2）
+本番  FLOOR70       1854 ppm  NOW との差 -18.1%（-19.9〜-16.3）
+本番  FLOOR_FRESH   2260 ppm  NOW との差 -0.2%（-4.3〜+3.7）
+本番  FACE_OFF      1572 ppm  NOW との差 -30.6%（-32.2〜-28.9）
+本番  FACE_OFF      1572 ppm  FLOOR70 との差 -15.2%（-16.8〜-13.5）
+本番  FACE_OFF      1572 ppm  FLOOR_FRESH との差 -30.4%（-34.5〜-26.1）
+{'nu': 0.00075}  FLOOR70       1753 ppm  NOW との差 -21.5%（-24.2〜-19.6）
+{'nu': 0.00075}  FLOOR_FRESH   2285 ppm  NOW との差 +2.3%（-1.2〜+5.8）
+{'nu': 0.00075}  FACE_OFF      1550 ppm  NOW との差 -30.6%（-34.7〜-26.9）
+{'nu': 0.00075}  FACE_OFF      1550 ppm  FLOOR70 との差 -11.6%（-16.1〜-7.7）
+{'nu': 0.00075}  FACE_OFF      1550 ppm  FLOOR_FRESH との差 -32.2%（-36.8〜-26.8）
+{'nu': 0.003}  FLOOR70       1864 ppm  NOW との差 -18.2%（-21.4〜-15.2）
+{'nu': 0.003}  FLOOR_FRESH   2083 ppm  NOW との差 -8.6%（-12.4〜-3.5）
+{'nu': 0.003}  FACE_OFF      1834 ppm  NOW との差 -19.5%（-21.3〜-18.0）
+{'nu': 0.003}  FACE_OFF      1834 ppm  FLOOR70 との差 -1.6%（-4.6〜+2.4）
+{'nu': 0.003}  FACE_OFF      1834 ppm  FLOOR_FRESH との差 -11.9%（-17.2〜-8.0）
+口の高さ − 足元の気温 {'NOW': 5.2, 'FLOOR30': 12.0, 'FLOOR70': 5.6, 'FLOOR_FRESH': 2.9}
+F1 当たり
+F2 当たり
+F3 当たり
+F4 当たり
+F5 外れ
+F6 当たり

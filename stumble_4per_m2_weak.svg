@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="520" font-family="sans-serif">
+<rect x="40" y="40" width="800.0" height="400.0" fill="#f6f6f2" stroke="#333"/>
+<line x1="40" y1="130.0" x2="840.0" y2="130.0" stroke="#999" stroke-dasharray="6 4"/>
+<line x1="40" y1="350.0" x2="840.0" y2="350.0" stroke="#999" stroke-dasharray="6 4"/>
+<circle cx="795.0" cy="315.1" r="36.0" fill="#d33" stroke="#222" stroke-width="1"/>
+<circle cx="744.0" cy="150.8" r="36.0" fill="#d33" stroke="#222" stroke-width="1"/>
+<circle cx="556.0" cy="318.4" r="36.0" fill="#d33" stroke="#222" stroke-width="1"/>
+<circle cx="563.1" cy="395.8" r="36.0" fill="#36c" stroke="#222" stroke-width="1"/>
+<circle cx="234.3" cy="141.7" r="36.0" fill="#d33" stroke="#222" stroke-width="1"/>
+<circle cx="800.3" cy="212.1" r="36.0" fill="#bbb" stroke="#222" stroke-width="1"/>
+<circle cx="322.1" cy="336.4" r="36.0" fill="#d33" stroke="#222" stroke-width="1"/>
+<circle cx="690.4" cy="342.0" r="36.0" fill="#d33" stroke="#222" stroke-width="1"/>
+<circle cx="655.5" cy="275.6" r="36.0" fill="#d33" stroke="#222" stroke-width="1"/>
+<circle cx="631.7" cy="202.0" r="36.0" fill="#d33" stroke="#222" stroke-width="1"/>
+<circle cx="402.3" cy="263.4" r="36.0" fill="#d33" stroke="#222" stroke-width="1"/>
+<circle cx="255.1" cy="306.8" r="36.0" fill="#d33" stroke="#222" stroke-width="1"/>
+<circle cx="412.5" cy="89.9" r="36.0" fill="#36c" stroke="#222" stroke-width="1"/>
+<circle cx="729.0" cy="402.8" r="36.0" fill="#36c" stroke="#222" stroke-width="1"/>
+<circle cx="460.9" cy="216.9" r="36.0" fill="#d33" stroke="#222" stroke-width="1"/>
+<circle cx="800.9" cy="90.0" r="36.0" fill="#36c" stroke="#222" stroke-width="1"/>
+<circle cx="435.1" cy="339.9" r="36.0" fill="#d33" stroke="#222" stroke-width="1"/>
+<circle cx="546.9" cy="241.3" r="36.0" fill="#d33" stroke="#222" stroke-width="1"/>
+<circle cx="465.7" cy="140.2" r="36.0" fill="#d33" stroke="#222" stroke-width="1"/>
+<circle cx="728.3" cy="232.8" r="36.0" fill="#d33" stroke="#222" stroke-width="1"/>
+<circle cx="255.6" cy="399.2" r="36.0" fill="#36c" stroke="#222" stroke-width="1"/>
+<circle cx="542.3" cy="163.9" r="36.0" fill="#d33" stroke="#222" stroke-width="1"/>
+<circle cx="298.5" cy="227.0" r="36.0" fill="#d33" stroke="#222" stroke-width="1"/>
+<circle cx="340.6" cy="105.2" r="36.0" fill="#36c" stroke="#222" stroke-width="1"/>
+<circle cx="84.5" cy="171.3" r="36.0" fill="#d33" stroke="#222" stroke-width="1"/>
+<circle cx="363.2" cy="397.0" r="36.0" fill="#36c" stroke="#222" stroke-width="1"/>
+<circle cx="488.2" cy="290.5" r="36.0" fill="#d33" stroke="#222" stroke-width="1"/>
+<circle cx="384.0" cy="185.9" r="36.0" fill="#d33" stroke="#222" stroke-width="1"/>
+<circle cx="165.7" cy="181.6" r="36.0" fill="#d33" stroke="#222" stroke-width="1"/>
+<circle cx="801.7" cy="393.7" r="36.0" fill="#36c" stroke="#222" stroke-width="1"/>
+<circle cx="529.3" cy="87.5" r="36.0" fill="#36c" stroke="#222" stroke-width="1"/>
+<circle cx="645.4" cy="125.3" r="36.0" fill="#36c" stroke="#222" stroke-width="1"/>
+<text x="40" y="508.0" font-size="16">進行方向（ブレーキで押される向き）→　赤=よろける　青=つり革　灰=支えなしで耐える　4人/m²・減速1.3m/s²・支えなしの限界0.13g・よろける66%</text>
+</svg>
