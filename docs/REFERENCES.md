@@ -1,6 +1,6 @@
 # 文献一覧
 
-refs.py が作る表（2026-12-21）。手で直さず、citations.json を直して作り直す。問題 0 件。
+refs.py が作る表（2026-12-22）。手で直さず、citations.json を直して作り直す。問題 0 件。
 
 - **原文と一致**：使っている数字や文が、保存した原文に一字一句ある
 - **実在だけ確認**：DOI・arXiv・URL があることと題名だけ確かめた。中身の数字はまだ引かない
@@ -294,6 +294,32 @@ refs.py が作る表（2026-12-21）。手で直さず、citations.json を直�
 |---|---|---|---|---|
 | 文108 | Knight ADRC, Washington University. [Reading Distance & Font Size](https://knightadrc.wustl.edu/professionals-clinicians/poster-printing/fonts-posters/).  | 不明 | ポスターの文字の大きさ | 実在だけ確認 |
 
+## 手のひらの冷却
+
+| 番号 | 文献 | 年 | 使い道 | 状態 |
+|---|---|---|---|---|
+| 文109 | Wikipedia. [Palm cooling](https://wikipedia.com/wiki/Palm_cooling).  | 不明 | 手のひらを冷やすと体温上昇がゆるむという研究のまとめ（結果は割れている） | 実在だけ確認 |
+| 文110 | Grahn ら. [A method to reduce heat strain while clad in encapsulating outerwear](https://doi.org/10.1080/15459624.2018.1470635). Journal of Occupational and Environmental Hygiene 15 573-579 | 2018 | 防護服で手のひらを水で冷やすと体温の上がり方が30〜60%ゆるんだ（本文未読） | 実在だけ確認 |
+
+## 国ごとの身長
+
+| 番号 | 文献 | 年 | 使い道 | 状態 |
+|---|---|---|---|---|
+| 文111 | NCD Risk Factor Collaboration (NCD-RisC). [A century of trends in adult human height](https://doi.org/10.7554/eLife.13410). eLife 5 e13410 | 2016 | 世界へ：国ごとの女性の平均身長 | 実在だけ確認 |
+| 文114 | Subramanian ら. [Height of Nations: A Socioeconomic Analysis of Cohort Differences and Patterns among Women in 54 Low- to Middle-Income Countries](https://doi.org/10.1371/journal.pone.0018962). PLoS ONE 6 e18962 | 2011 | 世界へ：バングラデシュの女性の身長 平均150.6cm・SD 5.5cm（2007年、25〜49歳） | 実在だけ確認 |
+
+## つり革の高さ
+
+| 番号 | 文献 | 年 | 使い道 | 状態 |
+|---|---|---|---|---|
+| 文112 | Merkmal. [電車のつり革「手が届かない」 SNSで女性の不満爆発、ユニバーサルデザインとはかくも難しいものか](https://merkmal-biz.jp/post/55001/2).  | 不明 | E233系のつり革は一般席163cm・優先席158cm | 実在だけ確認 |
+
+## つり革の数
+
+| 番号 | 文献 | 年 | 使い道 | 状態 |
+|---|---|---|---|---|
+| 文113 | 伊原薫. [「ハート形のつり革」ひそかに全国へ展開中！](https://news.yahoo.co.jp/expert/articles/62e9c77214828759aab9ffa6ae0aadd4406967a8).  | 2015 | JRの4ドア車は1両150個前後 | 実在だけ確認 |
+
 ## 引いている主張と原文
 
 **文1　Lu ら（2024）**
@@ -447,6 +473,8 @@ refs.py が作る表（2026-12-21）。手で直さず、citations.json を直�
 given amount of material”（要旨）
 - `#stiff` 一致：斜め線のある格子どうしでは、初めの硬さはほぼ同じ（海綿が勝つのは折れ曲がる限界で、硬さではない）  
   原文：“by a nearly identical initial elastic response”（p.2）
+- `#cross` 一致：全部のマスに×を入れた格子（Design C）より、海綿の並び（Design A）の方が、同じ重さで大きい力まで折れ曲がらない  
+  原文：“designs (Design B and Design C) for all values of θ (Fig. 3b).”（p.3（Design C の説明は p.2 Fig. 2c））
 
 **文87　相模鉄道（2026）**
 - `#umbrella` 一致：相鉄（相模鉄道の電車と相鉄バスの合計）の2025年度の傘の忘れ物は15,042本で、忘れ物の中で最も多い  

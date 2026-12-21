@@ -23,14 +23,19 @@
 |---|---|---|---|
 | 押される力（150%＝1両267人） | 平均 −32%、上位1割 −23% | [RESULTS_doortip.md](RESULTS_doortip.md) | 事前登録して確認 |
 | 押される力（175%＝312人） | 平均 −30%、上位1割 −20% | 同上 | 事前登録して確認 |
+| 上と同じ比べを、今のつり革を本物に近づけて（1両150個・高さ158〜180cm） | 267人：平均 −30%、上位1割 −20%。312人：−29%、−19% | [EXPLORE_realnow.txt](EXPLORE_realnow.txt) | 探索 |
+| 身長155cm未満でつかまれない人（267人） | 62% → 8%（つり革は上の150個） | 同上 | 探索 |
 | つかまれない人 | 2.5%（267人）・3.6%（312人） | 同上 | 事前登録して確認 |
 | 急ブレーキでよろける人 | 23〜24% → 7%前後 | [EXPLORE_brake.txt](EXPLORE_brake.txt) | 探索 |
 | 周りの人の吐いた息を吸う量 | −3% | [air/EXPLORE_airobst.txt](air/EXPLORE_airobst.txt) | 探索 |
 | 乗れる人数・隣の人との距離 | 混雑率200%まで変わらない | [EXPLORE_space118.txt](EXPLORE_space118.txt) | 探索 |
-| 乗り降りの時間 | 1駅 +4秒前後。駅で網を18cm持ち上げると今と同じ | [EXPLORE_doorlift.txt](EXPLORE_doorlift.txt)・[EXPLORE_commute.txt](EXPLORE_commute.txt) | 探索 |
+| 乗り降りの時間 | 1駅 +4秒前後。駅で網を18cm持ち上げると今と同じくらい（ドアが開く時に上がり終わっている前提） | [EXPLORE_doorlift.txt](EXPLORE_doorlift.txt)・[EXPLORE_commute.txt](EXPLORE_commute.txt) | 探索 |
+| 背の低い国で、つかむ所が高すぎる女性（バングラデシュ） | つり革163cm 80% → 網の先を150cmにすると 8%（高さだけの計算） | [EXPLORE_world.txt](EXPLORE_world.txt) | 探索 |
 
 - **事前登録して確認：** 予想と判定の決め方を先に `PREREGISTER_*.md` に書き、新しい乱数の種で `confirm_*.py` を回して、`RESULTS_*.md` に当たり・外れを書いたもの。
 - **探索：** `diag_*.py` を回して `EXPLORE_*.txt` に出したもの。何通りも試した中の値なので、事前登録の結果より甘く出ることがある。
+
+ポスターの「3割減」「2割減」「6割 → 1割未満」は、つり革を150個にした方の値です。事前登録した方は、つり革110個・全部163cmと置いています。
 
 上から見た網の先の並び（1両に118か所）：
 
@@ -48,6 +53,7 @@
 | `PREREGISTER_*.md` → `confirm_*.py` → `RESULTS_*.md` | 事前登録した確認の実験（H1〜H65） |
 | `diag_*.py` → `EXPLORE_*.txt` | 探索の計算 |
 | `fig_*.py` → `figures/` | 絵 |
+| `poster_draw.py`・`poster_figs.py` → `figures/poster_*.png` | ポスター8枚の図 |
 | [docs/REFERENCES.md](docs/REFERENCES.md) | 文献の一覧。コードと結果の中の [文N] はこの番号 |
 
 途中で捨てた案（たこの足のような持ち手、固くなるつり革など）の計算も、そのまま残しています。

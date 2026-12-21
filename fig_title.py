@@ -12,6 +12,17 @@ def dring(x0, y0, h, w, th):
     o = dpath(x0, y0, h, w); i = dpath(x0+th, y0+th, h-2*th, w-2*th)[::-1]
     v = np.vstack([o, o[:1], i, i[:1]]); c = [Path.MOVETO]+[Path.LINETO]*(len(o)-1)+[Path.CLOSEPOLY]+[Path.MOVETO]+[Path.LINETO]*(len(i)-1)+[Path.CLOSEPOLY]
     return Path(v, c)
+
+def sponge_diag(ax, x0, y0, s, nx, ny, color, lw, clip=None):
+    """diag_lattice.lines の「海綿」と同じ斜め線：v = ±u + c、c = 偶数k ± (√2−1)（u, v はマス単位）。"""
+    import math
+    t = math.sqrt(2)-1
+    for g in (1, -1):
+        for k in range(-2*max(nx, ny)-2, 2*max(nx, ny)+4, 2):
+            for c in (k+t, k-t):
+                u = np.array([-1, nx+1]); v = g*u+c
+                ln = ax.plot(x0+u*s, y0+v*s, color=color, lw=lw)[0]
+                if clip is not None: ln.set_clip_path(clip)
 fig = plt.figure(figsize=(16.5, 5.4), dpi=220); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 16.5); ax.set_ylim(0, 5.4); ax.axis("off")
 fig.patch.set_facecolor("white")
 # D のマーク
@@ -21,10 +32,7 @@ s = .325
 for k in np.arange(X0-1, X0+Wd+1, s):
     for ln in (ax.plot([k, k], [Y0-1, Y0+H+1], color=RUST, lw=1.6), ax.plot([X0-1, X0+Wd+1], [k-X0+Y0, k-X0+Y0], color=RUST, lw=1.6)):
         ln[0].set_clip_path(clip)
-for i, x in enumerate(np.arange(X0-1, X0+Wd+1, s)):
-    for j, y in enumerate(np.arange(Y0-1, Y0+H+1, s)):
-        if (i+j) % 2 == 0:
-            for a in (ax.plot([x, x+s], [y, y+s], color=RUST, lw=1.0), ax.plot([x, x+s], [y+s, y], color=RUST, lw=1.0)): a[0].set_clip_path(clip)
+sponge_diag(ax, X0, Y0, s, int(Wd/s)+2, int(H/s)+2, RUST, 1.0, clip=clip)
 ax.add_patch(PathPatch(P, fc="none", ec=RUST, lw=3.2))
 # 題・副題・英語の一言
 L = 4.55
