@@ -1,5 +1,5 @@
 """ポスター8枚の図（紙の上の実寸、1目盛り＝1mm、幅396mm＝A3横の内側）。出力 figures/poster_*.png
-数字の出どころ：3割減・2割減 網は RESULTS_doortip.json（H65、150%）、今のつり革は EXPLORE_realnow.json（150個・158〜180cm）／よろけ EXPLORE_brake.txt（SUDDEN、網110か所）／6倍 RESULTS_pattern.md（H61、節が固い時）
+数字の出どころ：3割減・2割減 網は RESULTS_doortip.json（H65、150%）、今のつり革は EXPLORE_realnow.json（150個・158〜180cm）／よろけ EXPLORE_brake.txt（SUDDEN、網110か所）／5倍以上 EXPLORE_diamond.txt（5.7倍、穴5cm以上・節が固い時）
 ／持ち上げ EXPLORE_doorlift.txt ／ 楽につかめる高さ 身長の90〜105%（文60）"""
 import json, math, random, statistics, sys
 from matplotlib.patches import FancyArrowPatch
@@ -83,21 +83,21 @@ def problem():
 
 
 def why():
-    """D：海綿 → 網の模様 ＋ 傘の骨"""
+    """D：海綿（論文の市松の模様） → 天井の網（海綿をヒントに並べ替えた模様） ＋ 傘の骨"""
     H = 164; fig, ax = sheet(W, H); X = (62, 198, 334); cy = 85
     # 海綿
     R = lambda y: (.55+.18*np.sin(1.3*(y+.2))-.36*(y < -.6)*(y+.6)**2)*52; Y = lambda y: cy+y*50
     ys, th = np.linspace(-1.05, 1.05, 12), np.linspace(-np.pi/2, np.pi/2, 9); P = lambda t, y: (X[0]+R(y)*np.sin(t), Y(y)+3.5*np.cos(t))
     for t in th: ax.plot(*P(t, np.linspace(ys[0], ys[-1], 90)), color=BLUE, lw=3)
     for y in ys: ax.plot(*P(np.linspace(-np.pi/2, np.pi/2, 60), y), color=BLUE, lw=3)
-    n8, n11, tt = 8, 11, math.sqrt(2)-1                      # 斜め線は網と同じ「2本1組」（1マス＝角度・高さの1目盛り）
+    n8, n11, tt = 8, 11, 1/(2+math.sqrt(2))                  # 文83の模様：傾き＋は偶数±t、傾き－は奇数±t → 斜めが交わるマスと空いたマスが市松（1マス＝角度・高さの1目盛り）
     for g in (1, -1):
-        for m in range(-20, 22, 2):
+        for m in range(-20+(g < 0), 22, 2):
             for c in (m+tt, m-tt):
                 a = np.linspace(0, n8, 400); b = g*a+c; a, b = a[(b >= 0) & (b <= n11)], b[(b >= 0) & (b <= n11)]
                 if len(a) > 1: ax.plot(*P(-np.pi/2+a*np.pi/n8, ys[0]+b*(ys[-1]-ys[0])/n11), color=BLUE, lw=1.7)
     ax.add_patch(Ellipse((X[0], 30), 92, 9, color="#d9e2ee", zorder=0))
-    # 模様（diag_lattice の「海綿」と同じ：四角の格子＋2本1組の斜め）
+    # 天井の網の模様（diag_lattice の「海綿」＝計算と全部の絵で使う形。論文の海綿そのものではない）
     n, s = 5, 21.; x0, y0 = X[1]-n*s/2, cy-n*s/2; clip = Rectangle((x0, y0), n*s, n*s, fc=LIGHT, ec="none", zorder=0); ax.add_patch(clip); t = math.sqrt(2)-1
     for i in range(n+1): ax.plot([x0+i*s]*2, [y0, y0+n*s], color=BLUE, lw=5, solid_capstyle="round"); ax.plot([x0, x0+n*s], [y0+i*s]*2, color=BLUE, lw=5, solid_capstyle="round")
     for g in (1, -1):
@@ -108,7 +108,7 @@ def why():
     for a in np.linspace(0, np.pi, 7): ax.plot(X[2]+Rr*np.cos(a)*np.sin(ph), b+Hd*np.cos(ph), color=BLUE, lw=6, solid_capstyle="round")
     ax.plot([X[2]]*2, [b+Hd+7, b-48], color=SUB, lw=7, solid_capstyle="round"); hk = np.linspace(0, -np.pi, 30); ax.plot(X[2]-7+7*np.cos(hk), b-48+7*np.sin(hk), color=SUB, lw=7, solid_capstyle="round")
     arrow(ax, (112, cy), (137, cy), BLUE, 9, 50); text(ax, 266, cy, "＋", 72, BLUE)
-    for x, a, c in zip(X, ("深海の海綿", "網の模様", "忘れ物の傘"), ("細いガラスの骨のかご", "四角＋2本1組の斜め線", "戻らない傘の骨を使う")): text(ax, x, 155, a, 46); text(ax, x, 10, c, 33, SUB)
+    for x, a, c in zip(X, ("深海の海綿", "天井の網", "忘れ物の傘"), ("細いガラスの骨のかご", "四角の中に斜めの骨", "戻らない傘の骨を使う")): text(ax, x, 155, a, 46); text(ax, x, 10, c, 33, SUB)
     save(fig, OUT+"D.png")
 
 

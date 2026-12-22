@@ -1,4 +1,4 @@
-"""天井の網目（海綿の模様を1枚の面にして、110か所だけ手の高さまで下ろす形）の節点と線。
+"""天井の網目（海綿をもとに並べ替えた模様を1枚の面にして、110か所だけ手の高さまで下ろす形）の節点と線。
 両側の列 37か所×2、真ん中 36か所（両側の列と半分ずらす）。絵（fig_net.py）と固さの計算（diag_net.py）で同じ形を使う。"""
 import json, math, os, numpy as np, diag_lattice as g
 from pathlib import Path

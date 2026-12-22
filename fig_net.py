@@ -96,6 +96,6 @@ def parts(w, h):                                        # 傘から骨だけを�
 if __name__ == "__main__":
     M, TW, HH = 40, 2780, 1500; pw = (TW-2*M-90)//4; ph = 700; y1 = 150; y2 = y1+HH+110
     im = Image.new("RGB", (TW, y2+ph+190), "white"); d = ImageDraw.Draw(im); d.text((M, 30), "天井の網目が、そのまま持ち手になる", font=f(72, True), fill=INK); im.paste(car(TW-2*M, HH), (M, y1))
-    for i, (t, s, p) in enumerate((("1  忘れ物の傘の骨を使う", "電車で忘れられ、持ち主に戻らない傘", parts(pw, ph)), ("2  深海の海綿と同じ網目", "たて・横・斜めの線の模様", flat(pw, ph)), ("3  手の高さまで下ろす", "118か所（ドアの前に8）。下の端155cm", side(pw, ph)), ("4  下りてきた先をつかむ", "下の部分は燃えにくいゴムで包む", close(pw, ph)))):
+    for i, (t, s, p) in enumerate((("1  忘れ物の傘の骨を使う", "電車で忘れられ、持ち主に戻らない傘", parts(pw, ph)), ("2  深海の海綿をもとにした網目", "たて・横・斜めの線の模様", flat(pw, ph)), ("3  手の高さまで下ろす", "118か所（ドアの前に8）。下の端155cm", side(pw, ph)), ("4  下りてきた先をつかむ", "下の部分は燃えにくいゴムで包む", close(pw, ph)))):
         x = M+i*(pw+30); d.text((x, y2-62), t, font=f(42, True), fill=INK); im.paste(p.resize((pw, ph)), (x, y2)); d.text((x, y2+ph+14), s, font=f(34), fill=SUB)
     d.text((M, y2+ph+84), "イメージ図。網目の形と位置は、固さの計算に使ったものと同じ。天井側の濃い色の骨は2本束ねてある。人の数と並びは見やすく変えている。ドアの前（壁から30cm）にも1か所ずつ下ろす。", font=f(28), fill=SUB); d.text((M, y2+ph+124), "手と顔が届く下の部分（180cmまで）と先の輪は、燃えにくいゴムで包む（太さ1cm）。真ん中の灰色の線は先と天井をつなぐ鋼のワイヤーの芯で、体重を受ける。", font=f(28), fill=SUB); im.save("fig_net.png"); print(im.size)

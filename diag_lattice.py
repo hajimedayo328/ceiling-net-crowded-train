@@ -21,6 +21,7 @@ def lines(kind, n, m):
     if kind == "縦の棒だけ": V()
     if kind == "四角": H(range(1, m)); V()
     if kind == "四角＋全部に×": H(range(1, m)); V(); D(1, range(n))
+    # 注意（2026-12-22）：この「海綿」は論文［文83］の市松の模様ではない（斜め2方向の偶奇がそろい、全マスに傾いた長方形が入る）。天井の網はこの形。正しい模様は diag_diamond.py
     if kind == "海綿": H(range(1, m)); V(); t = math.sqrt(2)-1; D(1, [x for k in range(0, n, 2) for x in (k+t, k-t)])
     if kind == "ひし形（らせん）": D(1, range(n))
     if kind == "三角": H(range(1, m)); D(2, range(0, 2*n, 2))

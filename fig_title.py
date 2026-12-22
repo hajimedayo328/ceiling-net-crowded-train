@@ -1,4 +1,4 @@
-"""ポスターの題の部分（試作 2026-12-21）。D のマーク＝海綿（カイロウドウケツ）の網の模様：四角の格子＋1つおきの升に斜め2本。"""
+"""ポスターの題の部分（試作 2026-12-21）。D のマーク＝天井の網の模様（海綿をもとに並べ替えたもの）。"""
 import numpy as np, matplotlib.pyplot as plt
 from matplotlib.path import Path
 from matplotlib.patches import PathPatch
