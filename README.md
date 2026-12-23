@@ -68,7 +68,7 @@
 | 急ブレーキでよろける人 | 23〜24% → 7%前後 | [EXPLORE_brake.txt](EXPLORE_brake.txt) | 探索 |
 | 周りの人の吐いた息を吸う量（網を付けただけの時。空気の出し方は今のまま） | −3% | [air/EXPLORE_airobst.txt](air/EXPLORE_airobst.txt) | 探索 |
 | 乗れる人数・隣の人との距離 | 混雑率200%まで変わらない | [EXPLORE_space118.txt](EXPLORE_space118.txt) | 探索 |
-| 乗り降りの時間 | 1駅 +4秒前後。駅で網を18cm持ち上げると今と同じくらい（ドアが開く時に上がり終わっている前提） | [EXPLORE_doorlift.txt](EXPLORE_doorlift.txt)・[EXPLORE_commute.txt](EXPLORE_commute.txt) | 探索 |
+| 乗り降りの時間 | 1駅 +4秒前後。駅で先端だけを18cm引っ込めると今と同じくらい（118か所全部の時。ドアの近くだけでは足りない）。網全体を18cm持ち上げても今と同じくらい（どちらも、ドアが開く時に上がり終わっている前提） | [EXPLORE_tiplift.txt](EXPLORE_tiplift.txt)・[EXPLORE_doorlift.txt](EXPLORE_doorlift.txt)・[EXPLORE_commute.txt](EXPLORE_commute.txt) | 探索 |
 | 網の揺れにくさ（同じ骨の量、穴5cm以上） | 四角だけの網は、天井の網の5.7倍揺れる。四角の中にひし形を入れた網とは、ほぼ同じ | [EXPLORE_diamond.txt](EXPLORE_diamond.txt) | 探索 |
 | 背の低い国で、つかむ所が高すぎる女性（バングラデシュ） | つり革163cm 80% → 網の先を150cmにすると 8%（高さだけの計算） | [EXPLORE_world.txt](EXPLORE_world.txt) | 探索 |
 
@@ -78,6 +78,10 @@
 ポスターとホームページの「5倍以上」は、上の5.7倍です。
 「人の息 約2割減」は、提案1の −18% です。
 「3割減」「2割減」「6割 → 1割未満」は、つり革を150個にした方の値です。事前登録した方は、つり革110個・全部163cmと置いています。
+
+駅での上げ方（ポスターとホームページは右の「先端だけ」。引き上げる仕組みはまだ設計していません）：
+
+![駅での上げ方](figures/fig_tiplift.png)
 
 上から見た網の先の並び（1両に118か所）：
 

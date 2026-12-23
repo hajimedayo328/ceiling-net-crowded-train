@@ -35,22 +35,27 @@ function person(x, H, shirt, hold, walking) {
   return legs + down(-16) + torso + head + right;
 }
 
-// 網1本：下の筒（つかむ所）から、天井へ向かって広がる。
-function net(x) {
+// 網1本：下の筒（つかむ所）から、天井へ向かって広がる。駅で動くのは下の筒だけなので、上と先に分けて返す。
+function netParts(x) {
   const half = z => z <= 180 ? 7 + (z - TIP) * .1 : 9.5 + 30 * Math.pow((z - 180) / (NETTOP - 180), 2);
   const zs = [155, 161, 167, 173, 180, 186, 192, 198, NETTOP], us = [-1, -.5, 0, .5, 1];
   const p = (u, z) => [x + u * half(z), Y(z)];
-  let out = us.map(u => line([p(u, NETTOP), [x + u * half(NETTOP), Y(CEIL + 20)]], C.gray, .8)).join("");
+  let top = us.map(u => line([p(u, NETTOP), [x + u * half(NETTOP), Y(CEIL + 20)]], C.gray, .8)).join(""), tip = "";
   zs.slice(1).forEach((z1, i) => {
     const z0 = zs[i], low = z1 <= 180, c = low ? C.blue : C.pale, w = low ? 1.1 : .8;
+    let out = "";
     us.forEach(u => { out += line([p(u, z0), p(u, z1)], c, w); });
     us.slice(1).forEach((u1, k) => { out += line((i + k) % 2 ? [p(us[k], z0), p(u1, z1)] : [p(u1, z0), p(us[k], z1)], c, w * .8); });
     out += line([p(-1, z1), p(1, z1)], c, w);
+    if (low) tip += out; else top += out;
   });
-  return out + line([p(-1, TIP), p(1, TIP)], C.sky, 3);
+  return { top, tip: tip + line([p(-1, TIP), p(1, TIP)], C.sky, 3) };
 }
+const net = x => { const { top, tip } = netParts(x); return top + tip; };
+// 先を引き上げる棒（網の上と天井の間）と、先から棒までの芯
+const puller = (xs, w) => xs.map(x => line([[x, Y(TIP)], [x, Y(NETTOP + 2)]], "#475569", 1)).join("") + line([[0, Y(NETTOP + 2)], [w, Y(NETTOP + 2)]], C.navy, 3);
 
-// 天井より上を白く隠してから、天井と床の線を引く（持ち上げた網のひもが上に出ないように）
+// 天井より上を白く隠してから、天井と床の線を引く（網を吊るひもが上に出ないように）
 const room = w => `<rect width="${w}" height="${Y(CEIL)}" fill="var(--paper)"/><path d="M0 ${Y(CEIL)}H${w}M0 ${FLOOR}H${w}" stroke="${C.gray}" stroke-width="2"/>`;
 const strap = x => line([[x, Y(200)], [x, Y(STRAP + 13)]], "#475569", 2.5) + `<circle cx="${x}" cy="${Y(STRAP + 6)}" r="7" fill="none" stroke="#475569" stroke-width="3"/>`;
 
@@ -79,9 +84,10 @@ function drawPair(H) {
 
 function drawLift() {
   const people = [[38, 158, "#5b84ad"], [118, 174, "#3d5674"], [198, 165, "#7b77a8"], [278, 170, "#6b8f86"]];
+  const xs = people.map(([x]) => x + 38), parts = xs.map(netParts);
   const group = (cls, inner) => `<g class="${cls}">${inner}</g>`;
   document.getElementById("lift").innerHTML =
-    group("nets", people.map(([x]) => net(x + 38)).join("")) + room(340) +
+    parts.map(p => p.top).join("") + room(340) + group("nets", puller(xs, 340) + parts.map(p => p.tip).join("")) +
     group("ride", people.map(([x, H, c]) => person(x, H, c, [x + 34, Math.max(TIP + 3, H * .97)])).join("")) +
     group("walk", people.map(([x, H, c]) => person(x + 10, H, c, null, true)).join(""));
 }
