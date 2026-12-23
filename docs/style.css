@@ -2,7 +2,7 @@
 :root {
   --abyss:#061226; --deep:#0b1f42; --line-dark:#25406d; --glass:#cfe6ff; --glass-2:#93b4dd;
   --paper:#fbfcfe; --mist:#edf2f9; --line:#c9d5e6; --ink:#0b1a33; --ink-2:#46566f;
-  --blue:#1b4bc4; --blue-2:#173f9f; --sky:#38a3e8; --air:#0b74ad; --warn:#b0452a;
+  --blue:#1b4bc4; --blue-2:#173f9f; --sky:#38a3e8; --air:#0b74ad; --warn:#b0452a; --suck:#f3c6b9;
   --serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;
   --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic Medium","Yu Gothic",YuGothic,Meiryo,sans-serif;
   --gut:clamp(20px,5vw,56px); --sec:clamp(72px,11vw,144px); --ease:cubic-bezier(.3,0,.2,1);
@@ -105,6 +105,8 @@ input[type=range]::-moz-range-thumb { width:18px; height:18px; border-radius:50%
 .dots li { display:flex; align-items:center; gap:9px; white-space:nowrap; }
 .dots li::before { content:""; width:12px; height:12px; border-radius:50%; background:var(--blue); }
 .dots li:nth-child(2)::before { background:var(--sky); } .dots li:nth-child(n+3)::before { width:22px; border-radius:0; background:var(--line); } .dots li:nth-child(4)::before { height:6px; background:var(--deep); }
+.pipes li:nth-child(n)::before { width:22px; height:6px; border-radius:0; background:var(--blue); } .pipes li:nth-child(2)::before { height:12px; background:var(--sky); } .pipes li:nth-child(3)::before { background:var(--suck); } .pipes li:nth-child(4)::before { height:12px; background:var(--line); }
+.door figcaption { margin-top:8px; font-size:.86rem; color:var(--ink-2); } .plan { margin-top:36px; }
 .scroll { overflow-x:auto; margin-top:40px; padding:22px var(--gut); background:var(--paper); border-block:1px solid var(--line); }
 .scroll img { width:max(860px,100%); max-width:none; }
 
