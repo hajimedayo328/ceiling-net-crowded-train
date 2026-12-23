@@ -1,6 +1,6 @@
 # 文献一覧
 
-refs.py が作る表（2026-12-22）。手で直さず、citations.json を直して作り直す。問題 0 件。
+refs.py が作る表（2026-12-23）。手で直さず、citations.json を直して作り直す。問題 0 件。
 
 - **原文と一致**：使っている数字や文が、保存した原文に一字一句ある
 - **実在だけ確認**：DOI・arXiv・URL があることと題名だけ確かめた。中身の数字はまだ引かない
@@ -121,6 +121,10 @@ refs.py が作る表（2026-12-22）。手で直さず、citations.json を直�
 | 文57 | 三菱電機. [鉄道車両の換気の仕組み（三菱電機 PRO-EYE pick008）](https://www.mitsubishielectric.co.jp/business/biz-t/contents/pro-eye/pick008.html).  | 2020 | 日本の通勤電車の換気の仕組み | 実在だけ確認 |
 | 文58 | 古賀. [東日本旅客鉄道㈱向けE235系車両用空調装置の特長とメンテナンス性向上（三菱電機技報 Vol.92 No.7）](https://www.giho.mitsubishielectric.co.jp/giho/pdf/2018/1807109.pdf).  | 2018 | E235系の空調の風量と外気の量 | 実在だけ確認 |
 | 文59 | Mao ら. [Stratum Ventilation: Enabling Simultaneous Energy Conservation and Air Purification in Subway Cars](https://doi.org/10.3390/ijerph192114521). International Journal of Environmental Research and Public Health 19 14521 | 2022 | 立つ人・座る人の顔の高さのCO2と吹き出し位置 | 実在だけ確認 |
+| 文122 | 乗りものニュース. [進化した電車の暖房装置 座席の変化にあわせて暖房の設置方法も変化](https://trafficnews.jp/post/82425). 乗りものニュース | 2018 | 座席の下は電気ヒーター（暖房）、屋根の上の装置は今は冷暖房の両方 | 実在だけ確認 |
+| 文123 | ENDOH ら. [Quantitative Evaluation of Effects of Airflow from Cross-flow Fans on Passengers' Thermal Comfort in Commuter Vehicles](https://doi.org/10.1299/transjsme.22-00171). Transactions of the JSME (in Japanese) 88 22-00171-22-00171 | 2022 | 通勤車両の送風機の風で、暑さの不快が減る（要約だけ確認、本文未読） | 実在だけ確認 |
+| 文124 | Wikipedia. [ASHRAE 55](https://en.wikipedia.org/wiki/ASHRAE_55). Wikipedia | 2026 | 風の速さと上下の温度差の目安（規格の原文は未読、二次資料） | 実在だけ確認 |
+| 文128 | Zhang ら. [Effects of exposure to carbon dioxide and bioeffluents on perceived air quality, self-assessed acute health symptoms, and cognitive performance](https://doi.org/10.1111/ina.12284). Indoor Air 27 47-64 | 2016 | 人から出たにおいや息がこもった空気（CO2 3000ppm）で、疲れ・頭痛・眠気が増えた（25人、約4時間、要約で確認） | 実在だけ確認 |
 
 ## 日本の通勤電車の工夫の歴史
 
@@ -161,6 +165,10 @@ refs.py が作る表（2026-12-22）。手で直さず、citations.json を直�
 | 文73 | You ら. [Evaluating the commercial airliner cabin environment with different air distribution systems](https://doi.org/10.1111/ina.12578). Indoor Air 29 840-853 | 2019 | 飛行機で、下から上への換気が感染リスク最小 | 原文と一致 |
 | 文74 | Dehne. [Hybrid train ventilation systems for summer and winter conditions](https://elib.dlr.de/129225/1/Dehne_Roomvent-2020.pdf). Roomvent 2020 | 2020 | 顔の前から出し頭の上で吸う案が今後の課題に挙がっている | 原文と一致 |
 | 文75 | 川又. [鉄道通勤車両空間を対象とした環境解析と置換換気システムの性能評価](https://cir.nii.ac.jp/crid/1390282680215105408). 空気調和・衛生工学会 大会 | 不明 | 日本の通勤車両で混み具合を変えて下から上への換気を計算（本文未読） | 未確認 |
+| 文125 | Ren ら. [Ventilation impacts on infection risk mitigation, improvement of environmental quality and energy efficiency for subway carriages](https://doi.org/10.1016/j.buildenv.2022.109358). Building and Environment 222 109358 | 2022 | 中国の地下鉄：床から出して天井で吸う形をシミュレーション。CO2 42%減（実験は今の形の確認だけ、床の形は計算。3分の1両に35人） | 実在だけ確認 |
+| 文126 | Maier ら. [Thermal comfort of novel low-momentum ventilation concepts for passengers in long-distance trains](https://doi.org/10.1177/1420326x231160038). Indoor and Built Environment 32 1319-1334 | 2023 | ドイツの列車模型、146人：CDV（床だけから）は上下の温度差が最大で、荷棚からの弱い風（hatrack）や混ぜる形（hybrid）より快適さが低い。細い強い風（microjet）も低い。天井の風との比較とは要約に書いていない（要約で確認） | 実在だけ確認 |
+| 文127 | Wu ら. [Ventilation performance study of a high-speed train cabin based on displacement ventilation and mixed ventilation](https://doi.org/10.1063/5.0210416). Physics of Fluids 36 077108 | 2024 | 高速列車の計算：床から多いと汚れが広がりにくいが温度差が増える。天井75%・床25%が快適さとのつり合い（要約で確認） | 実在だけ確認 |
+| 文129 | Lange ら. [Comparison of local equivalent temperatures and subjective thermal comfort ratings with regard to passenger comfort in a train compartment](https://doi.org/10.1088/1757-899X/609/3/032042). IOP Conference Series: Materials Science and Engineering 609 032042 | 2019 | ドイツの列車模型：床の近く（座席の下）からゆっくり出す形は、天井から細い強い風を出す今の方式（MJV）より熱を外へ出す効率が40%高い（別の研究の引用として本文に記載）。欠点は上下の温度差が大きく足元が冷えすぎること。15℃の風では足元が寒く、19℃では快適の範囲（本文を確認） | 実在だけ確認 |
 
 ## 揺れの知らせと踏ん張り
 
@@ -321,6 +329,17 @@ refs.py が作る表（2026-12-22）。手で直さず、citations.json を直�
 |---|---|---|---|---|
 | 文113 | 伊原薫. [「ハート形のつり革」ひそかに全国へ展開中！](https://news.yahoo.co.jp/expert/articles/62e9c77214828759aab9ffa6ae0aadd4406967a8).  | 2015 | JRの4ドア車は1両150個前後 | 実在だけ確認 |
 
+## 海綿（カイロウドウケツ）の形
+
+| 番号 | 文献 | 年 | 使い道 | 状態 |
+|---|---|---|---|---|
+| 文115 | Weaver ら. [Hierarchical assembly of the siliceous skeletal lattice of the hexactinellid sponge Euplectella aspergillum](https://doi.org/10.1016/j.jsb.2006.10.027). Journal of Structural Biology 158 93-106 | 2007 | 骨格の形：筒の格子、上の網のふた、根もとの毛、外側のらせんの出っぱり | 原文と一致 |
+| 文116 | Fernandes ら. [Mechanical and hydrodynamic analyses of helical strake-like ridges in a glass sponge](https://doi.org/10.1098/rsif.2021.0559). Journal of The Royal Society Interface 18 20210559 | 2021 | 外側の出っぱりは迷路のような並びで、渦を抑える | 原文と一致 |
+| 文117 | Falcucci ら. [Extreme flow simulations reveal skeletal adaptations of deep-sea sponges](https://doi.org/10.1038/s41586-021-03658-1). Nature 595 537-541 | 2021 | 骨格の模様が水の力を減らし、体の中にゆるい渦を作る（計算） | 原文と一致 |
+| 文118 | Monn ら. [New functional insights into the internal architecture of the laminated anchor spicules of Euplectella aspergillum](https://doi.org/10.1073/pnas.1415502112). Proceedings of the National Academy of Sciences 112 4976-4981 | 2015 | 根もとの何千本もの毛のようなガラス繊維で海底に固定 | 原文と一致 |
+| 文119 | Chen ら. [Lightweight lattice-based skeleton of the sponge Euplectella aspergillum: On the multifunctional design](https://doi.org/10.1016/j.jmbbm.2022.105448). Journal of the Mechanical Behavior of Biomedical Materials 135 105448 | 2022 | 格子と出っぱりの力学（ねじれに強い、斜めの間隔によらない） | 原文と一致 |
+| 文120 | Santivongskul ら. [Microstructural hierarchy of Euplectella aspergillum : mechanical insights and biomimetic applications](https://doi.org/10.1088/1748-3190/adfb18). Bioinspiration & Biomimetics 20 051001 | 2025 | 大きさ・上が少し太い筒・上のふた（総説） | 実在だけ確認 |
+
 ## 引いている主張と原文
 
 **文1　Lu ら（2024）**
@@ -476,6 +495,8 @@ given amount of material”（要旨）
   原文：“by a nearly identical initial elastic response”（p.2）
 - `#cross` 一致：全部のマスに×を入れた格子（Design C）より、海綿の並び（Design A）の方が、同じ重さで大きい力まで折れ曲がらない  
   原文：“designs (Design B and Design C) for all values of θ (Fig. 3b).”（p.3（Design C の説明は p.2 Fig. 2c））
+- `#mature` 一致：格子の折れ曲がりにくさは、育ちきった骨格ではなく、骨が固まる途中の時期に役立つ可能性がある、と著者は書いている  
+  原文：“presented here are thus unlikely to be biologically relevant”（まとめ（p.4 か 5））
 
 **文87　相模鉄道（2026）**
 - `#umbrella` 一致：相鉄（相模鉄道の電車と相鉄バスの合計）の2025年度の傘の忘れ物は15,042本で、忘れ物の中で最も多い  
@@ -492,3 +513,29 @@ given amount of material”（要旨）
   原文：“ワットマンに売却し、同社の国内外のあらゆる販売網によってリユースまたはリサイクルする”（本文）
 - `#return2021` 一致：2021年度の傘の忘れ物は1万3643本で、返還率は約24%  
   原文：“忘れ物全体の約22.5％（1万3643本）を占めているが、返還率が約24％と低く”（本文）
+
+**文115　Weaver ら（2007）**
+- `#shape` 一致：筒の形の格子で、上の端は網のふた、根もとはとげのある毛のような骨の束で海底に固定  
+  原文：“capped at its upper end by a terminal sieve plate and rooted into the sea floor”（要旨）
+- `#ridge` 一致：外側に、斜めに向いたらせんの出っぱりがあり、格子をさらに強くする  
+  原文：“External diagonally oriented spiral ridges that extend perpendicular to the surface further strengthen the lattice”（要旨）
+
+**文116　Fernandes ら（2021）**
+- `#maze` 一致：出っぱりの並びは迷路のように入り組んでいる  
+  原文：“complex maze-like organization of helical ridges”（要旨）
+- `#vortex` 一致：出っぱりは骨格を補強し、水の流れでできる渦を抑え、横向きの力の揺れを減らす（計算）  
+  原文：“effectively suppressing von Kármán vortex shedding and reducing lift forcing fluctuations”（要旨）
+
+**文117　Falcucci ら（2021）**
+- `#stress` 一致：骨格の模様は、水から受ける力を全体として減らし、体の中のゆっくりした渦を助ける（計算）  
+  原文：“skeletal motifs reduce the overall hydrodynamic stress and support coherent internal recirculation patterns”（要旨）
+- `#feed` 一致：その渦はエサ取りと繁殖に役立つと考えられる（著者の推測）  
+  原文：“arguably beneficial to the organism for selective filter feeding and sexual reproduction”（要旨）
+
+**文118　Monn ら（2015）**
+- `#anchor` 一致：何千本もの、毛のように長いガラス繊維で海底に固定される  
+  原文：“consisting of thousands of anchor spicules (long, hair-like glassy fibers)”（要旨）
+
+**文119　Chen ら（2022）**
+- `#torsion` 一致：海綿の、対になった斜めの骨は、ねじれへの強さを高める傾向（計算）  
+  原文：“tendency to maximize the torsional rigidity”（要旨）

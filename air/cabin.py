@@ -28,6 +28,7 @@ class Par:
     t_avg: float = 600.0
     t_face: float = 26.0     # FACE で出す空気の温度
     extra: str = ""          # 2026-12-18 持ち手の空気の抵抗を足す（obstacle.py）："" なし／NET 天井の網／PIPE 鋼のパイプ
+    ret: str = "TOP"         # 2026-12-23 吸う場所："TOP" 天井の真ん中（今）／"FLOOR" 両側の座席の下。NOW・TOP・FACE 系だけで使う
 
 
 def people(p: Par) -> list[dict]:
@@ -65,18 +66,26 @@ def run(p: Par, trace=None) -> dict:
     tot, fre = TOTAL/CAR_L, FRESH/CAR_L
     noz = {"FACE": range(PER_ROW), "FACE_COLD": range(PER_ROW), "FACE_OFF": range(PER_ROW), "GRIP_UP": range(PER_ROW), "GRIP_DOWN": range(PER_ROW), "FACE_MID": [PER_ROW//2]}.get(p.design, [])
     q1 = fre/PER_ROW                                                     # 1人分の外気
-    q_flr = {"FLOOR30": 0.3*tot, "FLOOR70": 0.7*tot, "FLOOR_FRESH": fre}.get(p.design, 0.0)   # 床から吹く量
-    mixf = p.design in ("FLOOR30", "FLOOR70")                            # 床からも、天井と同じ（回した空気＋外気）を出す
+    q_flr = {"FLOOR30": 0.3*tot, "FLOOR70": 0.7*tot, "FLOOR_FRESH": fre, "RACKFL": 0.2*tot}.get(p.design, 0.0)   # 床から吹く量
+    mixf = p.design in ("FLOOR30", "FLOOR70", "RACKFL")                            # 床からも、天井と同じ（回した空気＋外気）を出す
     tube = {"TUBE_OUT": -fre, "TUBE_IN": fre}.get(p.design, 0.0)         # 筒の出入り（＋は出す、−は吸う）
     q_in = max(tube, 0.0)
-    q_top = tot - q1*len(noz) - q_flr - q_in                                    # 天井から吹く量
-    fresh_top = fre*q_top/tot if mixf else fre - q1*len(noz) - q_flr - q_in     # そのうち外気
+    q_rack = {"RACK": fre, "RACK70": 0.7*tot, "RACKFL": 0.5*tot}.get(p.design, 0.0)         # 2026-12-23 両側の荷棚の下から通路へ横向き。RACK 外気だけ／RACK70 風の7割（回した空気＋外気）／RACKFL 荷棚の下5割＋座席の下2割
+    mixr = p.design in ("RACK70", "RACKFL")
+    q_top = tot - q1*len(noz) - q_flr - q_in - q_rack                           # 天井から吹く量
+    fresh_top = fre*q_top/tot if mixf or mixr else fre - q1*len(noz) - q_flr - q_in - q_rack     # そのうち外気
     under = (y < 0.45) | (y > W-0.45)
     w_bot = np.where(under, q_flr/(under.sum()*h), 0.0)
     slot = ((np.abs(y-0.7) < 0.08) | (np.abs(y-2.1) < 0.08)); ret = np.abs(y-1.4) < 0.2
     side = fre if p.design == "NOW" else 0.0
     q_out = max(-tube, 0.0)                             # 今：外気の分はドアや隙間から出る
     w_top = np.where(slot, -q_top/(slot.sum()*h), 0.0) + np.where(ret, (tot-side-q_out)/(ret.sum()*h), 0.0)
+    low = p.ret == "FLOOR"
+    if low:
+        if q_flr or tube:
+            raise ValueError("床から出す形・筒の形では、下で吸う計算は使えない")
+        w_top = np.where(slot, w_top, 0.0)
+        w_bot = np.where(under, -(tot-side)/(under.sum()*h), 0.0)
     u_side = side/2/H
     src, nz_cells = np.zeros((ny, nz)), []
     off = np.random.default_rng(p.seed + 10**6).uniform(-0.15, 0.15, PER_ROW)
@@ -91,6 +100,12 @@ def run(p: Par, trace=None) -> dict:
         for j in (j0, j0+1):
             src[j, k0] += q1/2/h**2
             nz_cells.append((j, k0, q1/2/h))
+    rk = []
+    if q_rack:
+        k0, v = int(1.60/h), q_rack/2/(2*h)                              # 高さ1.60m、口の高さ8cm、壁から34cm（仮定）
+        for j, face_j, sg in ((int(0.34/h), int(0.34/h)+1, 1), (ny-1-int(0.34/h), ny-1-int(0.34/h), -1)):
+            src[j, k0-1:k0+1] += q_rack/4/h**2
+            rk.append((face_j, slice(k0-1, k0+1), sg, v))
     if tube:
         tm3 = ((np.abs(y-.75) < .05) | (np.abs(y-1.4) < .05) | (np.abs(y-2.05) < .05))[:, None] & ((z > 1.45) & (z < 1.905))[None]
         src[tm3] = tube/(tm3.sum()*h*h)
@@ -107,15 +122,17 @@ def run(p: Par, trace=None) -> dict:
     n_w, n_a = int(p.t_warm/dt), int(p.t_avg/dt)
     acc = np.zeros_like(s); au, aw, asp = np.zeros_like(u), np.zeros_like(w), np.zeros((ny, nz)); bal = np.zeros(K)
     for n in range(n_w+n_a):
-        back = s[:, ret, -1].mean(1)                                     # 天井の吸い込み口の空気
+        back = s[:, under, 0].mean(1) if low else s[:, ret, -1].mean(1)                                     # 天井の吸い込み口の空気
         sup = back*(q_top-fresh_top)/q_top                               # 外気の息は0として数える（外気との差）
         # 平均気温を26℃に保つ冷房（出入りする熱から、必要な冷やす幅を毎回求める）
         tm = s[0].mean()
         out = (np.where(w_top > 0, w_top, 0.0)*s[0, :, -1]).sum()*h + u_side*h*(s[0, 0].sum() + s[0, -1].sum())
         if q_out:
             out -= (src*s[0]).sum()*h*h
-        qn = q1*len(noz) + (0.0 if mixf else q_flr) + q_in
-        if p.design == "FACE_COLD" or mixf:
+        if low:
+            out += (-w_bot*s[0, :, 0]).sum()*h
+        qn = q1*len(noz) + (0.0 if mixf else q_flr) + q_in + (0.0 if mixr else q_rack)
+        if p.design == "FACE_COLD" or mixf or mixr:
             cool = (heat.sum()*h*h + tot*back[0] - out + W*H*(tm-T_SET)/60)/tot
         else:
             cool = (heat.sum()*h*h + q_top*back[0] + qn*p.t_face - out + W*H*(tm-T_SET)/60)/q_top
@@ -123,11 +140,13 @@ def run(p: Par, trace=None) -> dict:
         t_noz = sup[0] if p.design == "FACE_COLD" else p.t_face
         bz_top = np.where(slot, w_top*sup[:, None], w_top*s[:, :, -1])
         flr = sup if mixf else np.concatenate([[p.t_face], np.zeros(K)])
-        bz_bot = w_bot*flr[:, None]
+        bz_bot = w_bot*s[:, :, 0] if low else w_bot*flr[:, None]
         by = (u[0]*s[:, 0, :], u[-1]*s[:, -1, :])
         ds = f.advect(s, u, w, dt, h, bz=(bz_bot, bz_top), by=by) + p.nu*f.lap(s, h) + S
         if q_out:
             ds += src*s                                                  # 吸う所では、その場の空気がそのまま出ていく
+        elif mixr:
+            ds += src*sup[:, None, None]
         else:
             ds[0] += src*t_noz
         u, w = f.momentum(u, w, dt, h, p.nu, G_BETA*(s[0]-tm), drag)
@@ -136,12 +155,14 @@ def run(p: Par, trace=None) -> dict:
                 w[j, k] = min(w[j, k], -v)
             else:
                 w[j, k+1] = max(w[j, k+1], v)
+        for j, k, sg, v in rk:
+            u[j, k] = np.maximum(u[j, k], v) if sg > 0 else np.minimum(u[j, k], -v)
         u, w = f.project(u, w, dt, h, solve, src)
         s = s + dt*ds
         if n >= n_w:
             acc += s; au += u; aw += w
             asp += np.hypot(0.5*(u[1:]+u[:-1]), 0.5*(w[:, 1:]+w[:, :-1]))
-            bal += ((-(src*s[1:]).sum((1, 2))*h*h if q_out else 0.0) + back[1:]*(tot-side-q_out-(q_top-fresh_top)-(q_flr*(1-fre/tot) if mixf else 0.0))*1.0 + u_side*h*(s[1:, 0].sum(1)+s[1:, -1].sum(1)))
+            bal += ((-(src*s[1:]).sum((1, 2))*h*h if q_out else 0.0) + back[1:]*(tot-side-q_out-(q_top-fresh_top)-(q_flr*(1-fre/tot) if mixf else 0.0)-(q_rack*(1-fre/tot) if mixr else 0.0))*1.0 + u_side*h*(s[1:, 0].sum(1)+s[1:, -1].sum(1)))
         if trace and n % trace == 0:
             print(f"  t={n*dt:6.1f} 最大の速さ {max(abs(u).max(), abs(w).max()):.2f} 平均気温 {tm:.2f} 冷やす幅 {cool:.2f} 平均の息 {1e6*s[1:].sum(0).mean():.0f}", flush=True)
         if not np.isfinite(tm):

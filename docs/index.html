@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>踏ん張らなくていい満員電車 | Team D</title>
-<meta name="description" content="深海の海綿に学んだ、天井の網の持ち手。満員でも、押されにくく、揺れても倒れにくい車内を計算で確かめました。">
+<title>満員でも快適な電車へ | Team D</title>
+<meta name="description" content="荷棚と床下からの空気と、天井の網。満員でも、息苦しくなく、押されにくい車内を計算で考えました。">
 <meta name="theme-color" content="#061226">
 <meta property="og:type" content="website">
-<meta property="og:title" content="踏ん張らなくていい満員電車">
-<meta property="og:description" content="深海の海綿に学んだ、天井の網の持ち手（Team D）">
+<meta property="og:title" content="満員でも快適な電車へ">
+<meta property="og:description" content="荷棚と床下からの空気と、天井の網（Team D）">
 <meta property="og:url" content="https://hajimedayo328.github.io/ceiling-net-crowded-train/">
-<meta property="og:image" content="https://hajimedayo328.github.io/ceiling-net-crowded-train/img/og.png">
+<meta property="og:image" content="https://hajimedayo328.github.io/ceiling-net-crowded-train/img/og.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- 明朝は見出しの文字だけ読み込む。見出しを変えたら text= にも足す -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600&amp;display=swap&amp;text=0123456789DTaem%E2%97%8B%E3%80%81%E3%80%82%E3%81%82%E3%81%84%E3%81%8B%E3%81%8C%E3%81%8E%E3%81%8F%E3%81%95%E3%81%99%E3%81%9C%E3%81%9F%E3%81%A0%E3%81%A1%E3%81%A4%E3%81%A6%E3%81%A7%E3%81%A8%E3%81%AA%E3%81%AB%E3%81%AE%E3%81%AF%E3%81%B8%E3%81%BE%E3%82%80%E3%82%81%E3%82%82%E3%82%89%E3%82%8A%E3%82%8B%E3%82%8C%E3%82%93%E4%B8%96%E4%B8%A1%E4%B8%AD%E4%B9%97%E4%BA%95%E4%BC%9A%E4%BD%8E%E5%80%92%E5%82%98%E5%85%88%E5%85%AC%E5%88%86%E5%89%B2%E5%8A%9B%E5%93%A1%E5%A2%83%E5%A4%A9%E5%AD%A6%E5%BC%B1%E5%BC%B5%E5%BF%98%E6%89%80%E6%89%8B%E6%8A%BC%E6%8C%81%E6%8F%BA%E6%A5%BD%E6%B5%B7%E6%B7%B1%E6%B7%B7%E6%B8%88%E6%B8%9B%E6%BA%80%E7%82%B9%E7%89%A9%E7%92%B0%E7%95%8C%E7%9B%AE%E7%A4%BE%E7%AE%97%E7%B5%8C%E7%B6%B2%E7%B6%BF%E8%A8%88%E8%B8%8F%E8%BA%AB%E8%BB%8A%E9%95%B7%E9%96%8B%E9%99%8D%E9%9B%BB%E9%AB%98%EF%BC%9F">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600&amp;display=swap&amp;text=0123456789DTaegkmno%E2%97%8B%E3%80%81%E3%80%82%E3%81%82%E3%81%84%E3%81%86%E3%81%88%E3%81%8B%E3%81%8C%E3%81%8D%E3%81%8E%E3%81%8F%E3%81%95%E3%81%97%E3%81%99%E3%81%9B%E3%81%9C%E3%81%9F%E3%81%A0%E3%81%A3%E3%81%A4%E3%81%A6%E3%81%A7%E3%81%A8%E3%81%AA%E3%81%AB%E3%81%AE%E3%81%AF%E3%81%B8%E3%81%BE%E3%82%81%E3%82%82%E3%82%86%E3%82%89%E3%82%8A%E3%82%8B%E3%82%8C%E3%82%8F%E3%82%92%E3%82%93%E4%B8%8A%E4%B8%8B%E4%B8%AD%E4%B9%97%E4%BA%95%E4%BA%BA%E4%BB%8A%E4%BB%A3%E4%BC%9A%E4%BD%8E%E4%BD%BF%E5%82%98%E5%85%88%E5%85%AC%E5%88%86%E5%89%B2%E5%8A%9B%E5%93%A1%E5%9B%B0%E5%9B%BD%E5%A2%83%E5%A4%A9%E5%B1%8A%E5%BA%8A%E5%BC%B1%E5%BF%98%E5%BF%9C%E5%BF%AB%E6%81%AF%E6%89%8B%E6%8A%BC%E6%94%AF%E6%A3%9A%E6%A5%BD%E6%B0%97%E6%B5%B7%E6%B7%B1%E6%B7%B7%E6%B8%88%E6%B8%9B%E6%BA%80%E7%82%B9%E7%89%A9%E7%92%B0%E7%94%A8%E7%96%B2%E7%9B%AE%E7%9C%9F%E7%A4%BE%E7%A9%BA%E7%AE%97%E7%B4%84%E7%B5%8C%E7%B6%B2%E7%B6%BF%E8%85%95%E8%8D%B7%E8%A8%88%E8%BA%AB%E8%BB%8A%E9%81%85%E9%81%A9%E9%95%B7%E9%96%8B%E9%99%8D%E9%9B%BB%E9%9D%A9%E9%A1%94%E9%AB%98%EF%BC%9F">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -30,17 +30,40 @@
 <section class="hero dark">
   <div class="wrap">
     <img class="sponge" src="img/deep-sponge.svg" width="620" height="1080" alt="深海の海綿の線画。細い骨が、斜めの交わるマスと空いたマスの市松模様に編まれた、かごの形">
-    <h1>踏ん張らなくていい<br>満員電車</h1>
-    <p class="sub serif">深海の海綿に学んだ、<span class="nb">天井の網の持ち手</span></p>
-    <p class="en" lang="en">Deep-sea Design for Daily trains</p>
+    <h1>満員でも<br>快適な電車へ</h1>
   </div>
   <img class="car" src="img/hero.webp?v=2" width="1800" height="571" alt="満員の車内。天井から下りた青い網の先を、立っている人たちがつかんでいる">
 </section>
 
 <div class="wrap lead">
-  <p class="serif">満員でも、押されにくく、<br><span class="nb">揺れても倒れにくい。</span></p>
-  <p>つり革の代わりに、天井から手の高さまで下りてくる網を考えました。</p>
+  <p class="serif">混んだままでも、<br><span class="nb">つらさは減らせる。</span></p>
+  <p>満員電車の疲れのもとは、押される力、つかまれないこと、急な揺れ、こもった空気。空気の出し方と、つかまる所の2つを変える案を考えました。</p>
 </div>
+
+<section class="sec" aria-labelledby="h-air"><div class="wrap split">
+  <h2 id="h-air"><span class="num a">1</span>顔に届く<em class="a">空気</em></h2>
+  <div>
+    <p class="body">今の冷房は、天井から吹き出します。顔に届くまでに、まわりの人の息とまざります。</p>
+    <div class="duo">
+      <figure><figcaption>今：天井から</figcaption><img src="img/air-now.webp" width="1000" height="681" loading="lazy" alt="車内の断面図。天井から下りる風が、立っている人たちの息とまざっている"></figure>
+      <figure><figcaption>案：荷棚の下から</figcaption><img src="img/air-rack.webp" width="1000" height="681" loading="lazy" alt="車内の断面図。両側の荷棚の下から、立っている人の顔の前へ風が出ている"></figure>
+    </div>
+    <h3>荷棚からゆっくり</h3>
+    <p>顔に近い荷棚の下から、弱い風を出します。ドイツの列車の模型で146人が試した実験では、荷棚からの弱い風のほうが、天井から出す今の方式より高く評価されました。</p>
+    <h3>床下からも</h3>
+    <p>熱い空気は上へのぼります。下から涼しい空気を入れて、天井で吸います。床の近くから入れると、天井から出す今の方式より<strong class="a">熱を外へ出す効率が40%高い</strong>という報告があります。夏に使えば、暑さの改善につながる可能性があります。</p>
+    <img class="one" src="img/air-floor.webp" width="1000" height="681" loading="lazy" alt="車内の断面図。座席の下から入った涼しい空気が、熱い空気といっしょに天井へのぼっている">
+    <p class="note">荷棚：<a href="https://doi.org/10.1177/1420326x231160038">Maier ら, Indoor and Built Environment 32, 2023</a>。床：<a href="https://doi.org/10.1088/1757-899X/609/3/032042">Lange ら, IOP Conf. Ser. 609, 2019</a>。どちらも満員の通勤電車での実験ではありません。床からの風は、冷たすぎると足元が冷えるので、冷やしすぎないことが条件です。</p>
+  </div>
+</div></section>
+
+<section class="sec mist" aria-labelledby="h-where">
+  <div class="wrap split">
+    <h2 id="h-where"><span class="num">2</span>つり革に代わる<em class="nb">天井の網</em></h2>
+    <div><p class="body">天井から手の高さまで下りてくる網です。縦に3列とドアの前に、1両で118か所。手や顔が届く所は、燃えにくいゴムで包みます。</p></div>
+  </div>
+  <div class="scroll" tabindex="0" role="group" aria-label="1両を上から見た図（横に動かせます）"><img src="img/top.webp" width="1800" height="290" loading="lazy" alt="1両を上から見た図。網の先が縦に3列と、ドアの前に8か所並ぶ"></div>
+</section>
 
 <section class="sec" aria-labelledby="h-try"><div class="wrap try">
   <div>
@@ -62,21 +85,7 @@
   </div>
 </div></section>
 
-<section class="sec dark" aria-labelledby="h-force" id="force"><div class="wrap split">
-  <h2 id="h-force">押される力が<br><em>3割減</em></h2>
-  <div>
-    <p class="body">車両1両をコンピュータの中に作り、267人を乗せて揺らしました。</p>
-    <p class="key"><span>今のつり革</span><span>天井の網</span></p>
-    <dl class="bars">
-      <div><dt>押される力<small>みんなの平均</small></dt><dd class="v">3割減</dd><dd class="g" aria-hidden="true"><i></i><b style="--w:70.4%"></b></dd></div>
-      <div><dt>押される力<small>一番押される1割の人</small></dt><dd class="v">2割減</dd><dd class="g" aria-hidden="true"><i></i><b style="--w:79.9%"></b></dd></div>
-      <div><dt>急ブレーキでよろける人</dt><dd class="v">3分の1</dd><dd class="g" aria-hidden="true"><i></i><b style="--w:31%"></b></dd></div>
-    </dl>
-    <p class="note">混雑率150%、今のつり革は150個（高さ158〜180cm）。よろける人だけは、どちらも110か所での計算。実物では測っていません。</p>
-  </div>
-</div></section>
-
-<section class="sec" aria-labelledby="h-why"><div class="wrap split">
+<section class="sec mist" aria-labelledby="h-why"><div class="wrap split">
   <h2 id="h-why">なぜ<em>網目</em><span class="nb">なのか</span></h2>
   <div>
     <ol class="steps">
@@ -89,18 +98,30 @@
   </div>
 </div></section>
 
-<section class="sec mist" aria-labelledby="h-where">
-  <div class="wrap split">
-    <h2 id="h-where">1両に<span class="nb">118か所</span></h2>
-    <div><p class="body">縦に3列、ドアの前にも8か所。手や顔が届く所は、燃えにくいゴムで包みます。</p></div>
+<section class="sec dark" aria-labelledby="h-force" id="force"><div class="wrap split">
+  <h2 id="h-force"><span class="nb">人の息2割減</span><br><span class="nb">押される力3割減</span></h2>
+  <div>
+    <p class="body">車両1両をコンピュータの中に作り、267人を乗せて揺らしました。空気は、車内を輪切りにした断面で計算しました。</p>
+    <p class="key"><span>今</span><span>提案</span></p>
+    <dl class="bars">
+      <div><dt>人の息を吸う量<small>立つ人の平均、荷棚と床下</small></dt><dd class="v">約2割減</dd><dd class="g" aria-hidden="true"><i></i><b style="--w:81.7%"></b></dd></div>
+      <div><dt>押される力<small>みんなの平均、天井の網</small></dt><dd class="v">3割減</dd><dd class="g" aria-hidden="true"><i></i><b style="--w:70.4%"></b></dd></div>
+      <div><dt>押される力<small>一番押される1割の人、天井の網</small></dt><dd class="v">2割減</dd><dd class="g" aria-hidden="true"><i></i><b style="--w:79.9%"></b></dd></div>
+      <div><dt>急ブレーキでよろける人<small>天井の網</small></dt><dd class="v">3分の1</dd><dd class="g" aria-hidden="true"><i></i><b style="--w:31%"></b></dd></div>
+    </dl>
+    <p class="note">混雑率150%、今のつり革は150個（高さ158〜180cm）。よろける人だけは、どちらも110か所での計算。空気は、夏の26℃だけの計算です。実物では測っていません。</p>
   </div>
-  <div class="scroll" tabindex="0" role="group" aria-label="1両を上から見た図（横に動かせます）"><img src="img/top.webp" width="1800" height="290" loading="lazy" alt="1両を上から見た図。網の先が縦に3列と、ドアの前に8か所並ぶ"></div>
-</section>
+</div></section>
 
 <section class="sec" aria-labelledby="h-lift"><div class="wrap split">
-  <h2 id="h-lift">弱点は、<br>乗り降り</h2>
+  <h2 id="h-lift">弱点も2つ</h2>
   <div>
-    <p class="body">網が頭に近いので、そのままだと1駅で約4秒遅くなります。そこで、駅では網ごと18cm持ち上げる案を考えました。</p>
+    <h3><span class="num a">1</span>真ん中に届きにくい</h3>
+    <p>荷棚は壁ぎわにあるので、通路の真ん中に立つ人には空気が届きにくくなります。そこで、天井の網の先からも風を出し、2つの提案を1つにつなげる案を考えました。</p>
+    <img class="one" src="img/air-tip.webp" width="1000" height="681" loading="lazy" alt="車内の断面図。荷棚と座席の下に加えて、天井の網の先からも風が出ている">
+    <p class="note">網の先の風だけで、真ん中の人が吸う人の息は約1割減る計算です。荷棚や床下と組み合わせた時の値は、まだ計算していません。</p>
+    <h3><span class="num">2</span>乗り降りが遅くなる</h3>
+    <p>網が頭に近いので、そのままだと1駅で約4秒遅くなります。そこで、駅では網ごと18cm持ち上げる案を考えました。</p>
     <figure class="lift">
       <svg id="lift" viewBox="0 0 340 236" role="img" aria-label="網の下に立つ人たち"></svg>
       <figcaption><button id="lift-btn" type="button">駅に着く</button><span id="lift-msg" aria-live="polite">走行中：網の先は155cm</span></figcaption>
@@ -116,13 +137,13 @@
   <div>
     <p class="body">SDGsの交通の指標は、駅や停留所まで歩いて行けるかを中心に測っています。私たちは、その先の「乗っていられるか」を考えました。</p>
     <ul class="sd">
-      <li><b>社会</b><span>背が低くてもつかまれる。身長155cm未満でつかまれない人は、6割から1割未満に。</span></li>
-      <li><b>環境</b><span>持ち主に戻らない傘を、捨てずに網の骨にする。</span></li>
-      <li><b>経済</b><span>作り方を公開し、その国の材料と人の手で作れるようにする。</span></li>
+      <li><b>社会</b><span>背が低くてもつかまれる。身長155cm未満でつかまれない人は、6割から1割未満に。<small>SDGs 3 健康・11 まちづくり</small></span></li>
+      <li><b>環境</b><span>持ち主に戻らない傘を、捨てずに網の骨にする。<small>SDGs 12 つくる責任</small></span></li>
+      <li><b>経済</b><span>作り方を公開し、その国の材料と人の手で作れるようにする。<small>SDGs 11 まちづくり</small></span></li>
     </ul>
-    <h3>1両から、<span class="nb">世界の混む電車へ</span></h3>
-    <p>まず1両で試し、効いたら混む路線へ。ほかの国では、網は同じまま、先の高さをその国の背に合わせます。バングラデシュなら150cm。つかむ所が高すぎる女性は、8割から1割未満に減る計算です。</p>
-    <p class="note">交通の指標：国連 SDG 指標メタデータ 11.2.1。女性の身長：Subramanian ら, PLoS ONE 6, 2011。実現には、燃えにくさの基準、点検、傘を集めるしくみが必要です。</p>
+    <h3>満員電車に困っている<span class="nb">国にも応用したい</span></h3>
+    <p>たとえばインドのムンバイも、電車の混雑が問題になっています。網は同じまま、先の高さだけをその国の背に合わせます。バングラデシュの女性の背で計算すると、先を150cmにすれば、つかむ所が高すぎる人は8割から1割未満に減ります。</p>
+    <p class="note">交通の指標：国連 SDG 指標メタデータ 11.2.1。ムンバイ：<a href="https://www.businesstoday.in/india/story/tired-of-crowded-mumbai-locals-238-new-ac-trains-promise-cooler-safer-travel-from-2027-548980-2026-08-13">Business Today, 2026</a>。女性の身長：Subramanian ら, PLoS ONE 6, 2011。実現には、燃えにくさの基準、点検、傘を集めるしくみが必要です。</p>
   </div>
 </div></section>
 
@@ -131,11 +152,11 @@
   <p class="body">うまくいかなかった案も、間違えて直した所も、そのまま残しています。</p>
   <a class="big" href="https://github.com/hajimedayo328/ceiling-net-crowded-train">GitHubで計算を見る</a>
   <ul class="links">
-    <li><a href="https://github.com/hajimedayo328/ceiling-net-crowded-train#主な結果今のつり革との比べ">結果の一覧</a></li>
+    <li><a href="https://github.com/hajimedayo328/ceiling-net-crowded-train#主な結果">結果の一覧</a></li>
     <li><a href="https://github.com/hajimedayo328/ceiling-net-crowded-train/blob/main/docs/REFERENCES.md">参考にした文献</a></li>
     <li><a href="https://github.com/hajimedayo328/ceiling-net-crowded-train#限界">この計算の限界</a></li>
   </ul>
-  <footer>踏ん張らなくていい満員電車　Team D</footer>
+  <footer>満員でも快適な電車へ　Team D</footer>
 </div></section>
 
 </main>
