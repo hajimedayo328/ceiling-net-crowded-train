@@ -3,7 +3,7 @@
 const FLOOR = 230, CEIL = 224, NETTOP = 203; // 網の上の端。そこから天井まではひもで吊る
 const STRAP = 163, TIP = 155;          // つり革の多くの高さ、網の先の高さ
 const EASY_MIN = 0.90, EASY_MAX = 1.05; // 楽につかめる高さ ÷ 身長（斉藤ら 2006）
-const C = { navy: "#0b1f3a", blue: "#1d4ed8", sky: "#0ea5e9", pale: "#93b4ec", gray: "#94a3b8", skin: "#efc09a", pants: "#27344d" };
+const C = { navy: "#0b1f3a", blue: "#1b4bc4", sky: "#0ea5e9", pale: "#8fb0e6", gray: "#94a3b8", skin: "#efc09a", pants: "#27344d" };
 const Y = z => FLOOR - z;
 const f = n => n.toFixed(1);
 const line = (pts, color, w) => `<polyline points="${pts.map(p => p.map(f).join()).join(" ")}" fill="none" stroke="${color}" stroke-width="${f(w)}" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -51,7 +51,7 @@ function net(x) {
 }
 
 // 天井より上を白く隠してから、天井と床の線を引く（持ち上げた網のひもが上に出ないように）
-const room = w => `<rect width="${w}" height="${Y(CEIL)}" fill="#fff"/><path d="M0 ${Y(CEIL)}H${w}M0 ${FLOOR}H${w}" stroke="${C.gray}" stroke-width="2"/>`;
+const room = w => `<rect width="${w}" height="${Y(CEIL)}" fill="var(--paper)"/><path d="M0 ${Y(CEIL)}H${w}M0 ${FLOOR}H${w}" stroke="${C.gray}" stroke-width="2"/>`;
 const strap = x => line([[x, Y(200)], [x, Y(STRAP + 13)]], "#475569", 2.5) + `<circle cx="${x}" cy="${Y(STRAP + 6)}" r="7" fill="none" stroke="#475569" stroke-width="3"/>`;
 
 function judge(H, low, high) {
@@ -65,7 +65,7 @@ const TEXT = {
 function say(id, [cls, head, sub]) {
   const el = document.getElementById(id);
   el.className = `msg ${cls}`;
-  el.innerHTML = head + (sub ? `<small>${sub}</small>` : "");
+  el.innerHTML = `<b>${head}</b>` + (sub ? `<small>${sub}</small>` : "");
 }
 
 function drawPair(H) {
@@ -90,6 +90,14 @@ const range = document.getElementById("tall");
 range.addEventListener("input", () => drawPair(Number(range.value)));
 drawPair(Number(range.value));
 drawLift();
+
+// 結果の棒は、見えた時につり革と同じ長さから縮める
+const force = document.getElementById("force");
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  force.classList.add("wait");
+  const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { force.classList.remove("wait"); seen.disconnect(); } }, { threshold: 0.35 });
+  seen.observe(force);
+}
 document.getElementById("lift-btn").addEventListener("click", e => {
   const up = document.getElementById("lift").classList.toggle("up");
   e.currentTarget.textContent = up ? "発車する" : "駅に着く";

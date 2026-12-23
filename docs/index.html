@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>踏ん張らなくていい満員電車 | Team D</title>
 <meta name="description" content="深海の海綿に学んだ、天井の網の持ち手。満員でも、押されにくく、揺れても倒れにくい車内を計算で確かめました。">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#061226">
 <meta property="og:type" content="website">
 <meta property="og:title" content="踏ん張らなくていい満員電車">
 <meta property="og:description" content="深海の海綿に学んだ、天井の網の持ち手（Team D）">
@@ -13,109 +13,132 @@
 <meta property="og:image" content="https://hajimedayo328.github.io/ceiling-net-crowded-train/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 明朝は見出しの文字だけ読み込む。見出しを変えたら text= にも足す -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600&amp;display=swap&amp;text=0123456789DTaem%E2%97%8B%E3%80%81%E3%80%82%E3%81%82%E3%81%84%E3%81%8B%E3%81%8C%E3%81%8E%E3%81%8F%E3%81%95%E3%81%99%E3%81%9C%E3%81%9F%E3%81%A0%E3%81%A1%E3%81%A4%E3%81%A6%E3%81%A7%E3%81%A8%E3%81%AA%E3%81%AB%E3%81%AE%E3%81%AF%E3%81%B8%E3%81%BE%E3%82%80%E3%82%81%E3%82%82%E3%82%89%E3%82%8A%E3%82%8B%E3%82%8C%E3%82%93%E4%B8%96%E4%B8%A1%E4%B8%AD%E4%B9%97%E4%BA%95%E4%BC%9A%E4%BD%8E%E5%80%92%E5%82%98%E5%85%88%E5%85%AC%E5%88%86%E5%89%B2%E5%8A%9B%E5%93%A1%E5%A2%83%E5%A4%A9%E5%AD%A6%E5%BC%B1%E5%BC%B5%E5%BF%98%E6%89%80%E6%89%8B%E6%8A%BC%E6%8C%81%E6%8F%BA%E6%A5%BD%E6%B5%B7%E6%B7%B1%E6%B7%B7%E6%B8%88%E6%B8%9B%E6%BA%80%E7%82%B9%E7%89%A9%E7%92%B0%E7%95%8C%E7%9B%AE%E7%A4%BE%E7%AE%97%E7%B5%8C%E7%B6%B2%E7%B6%BF%E8%A8%88%E8%B8%8F%E8%BA%AB%E8%BB%8A%E9%95%B7%E9%96%8B%E9%99%8D%E9%9B%BB%E9%AB%98%EF%BC%9F">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
 <header class="bar">
-  <a class="brand" href="#top"><img src="img/mark.webp" width="26" height="31" alt="">Team D</a>
+  <a class="brand" href="#top"><img src="img/mark-light.webp" width="26" height="31" alt="">Team D</a>
   <a class="gh" href="https://github.com/hajimedayo328/ceiling-net-crowded-train">GitHubで計算を見る</a>
 </header>
 
 <main id="top">
 
-<section class="hero">
-  <div class="wrap hero-text">
-    <img class="mark" src="img/mark.webp" width="377" height="448" alt="網目で描いた D の字">
-    <div>
-      <h1>踏ん張らなくていい<br>満員電車</h1>
-      <p class="sub">深海の海綿に学んだ、<span class="nb">天井の網の持ち手</span></p>
-      <p class="en" lang="en">Deep-sea Design for Daily trains</p>
-    </div>
+<section class="hero dark">
+  <div class="wrap">
+    <img class="sponge" src="img/deep-sponge.svg" width="620" height="1080" alt="深海の海綿の線画。細い骨が、斜めの交わるマスと空いたマスの市松模様に編まれた、かごの形">
+    <h1>踏ん張らなくていい<br>満員電車</h1>
+    <p class="sub serif">深海の海綿に学んだ、<span class="nb">天井の網の持ち手</span></p>
+    <p class="en" lang="en">Deep-sea Design for Daily trains</p>
   </div>
-  <img class="car" src="img/hero.webp" width="1800" height="581" alt="満員の車内。天井から下りた青い網の先を、立っている人たちがつかんでいる">
-  <p class="wrap lead">満員でも、押されにくく、<span class="nb">揺れても倒れにくい。</span><br>つり革の代わりに、天井から手の高さまで下りてくる網を考えました。</p>
+  <img class="car" src="img/hero.webp?v=2" width="1800" height="571" alt="満員の車内。天井から下りた青い網の先を、立っている人たちがつかんでいる">
 </section>
 
-<section class="wrap" aria-labelledby="h-try">
-  <h2 id="h-try"><span class="nb">あなたの身長だと、</span><span class="nb">つかめる？</span></h2>
-  <p>つり革の多くは高さ163cm。網は155cmから上へ、つかむ所が続いています。</p>
+<div class="wrap lead">
+  <p class="serif">満員でも、押されにくく、<br><span class="nb">揺れても倒れにくい。</span></p>
+  <p>つり革の代わりに、天井から手の高さまで下りてくる網を考えました。</p>
+</div>
+
+<section class="sec" aria-labelledby="h-try"><div class="wrap try">
+  <div>
+    <h2 id="h-try"><span class="nb">あなたの身長だと、</span><br><span class="nb">つかめる？</span></h2>
+    <p class="body">つり革の多くは高さ163cm。網は155cmから上へ、つかむ所が続いています。</p>
+  </div>
   <div class="slider">
     <label for="tall">身長 <output id="tall-out" for="tall">150</output> cm</label>
     <input id="tall" type="range" min="130" max="195" step="1" value="150">
+    <div class="scale" aria-hidden="true"><span>130</span><span>195</span></div>
   </div>
   <div class="pair">
     <figure><figcaption>今のつり革</figcaption><svg id="strap" viewBox="0 0 170 236" role="img" aria-label="つり革をつかむ人"></svg><p id="strap-msg" class="msg" aria-live="polite"></p></figure>
     <figure><figcaption>天井の網</figcaption><svg id="net" viewBox="0 0 170 236" role="img" aria-label="網をつかむ人"></svg><p id="net-msg" class="msg" aria-live="polite"></p></figure>
   </div>
-  <noscript><p>この図を動かすには JavaScript が必要です。つり革（163cm）が楽なのは身長およそ156〜181cm、網はおよそ148cmからです。</p></noscript>
-  <p class="note">楽につかめる高さを、身長の90〜105%として判定（斉藤ら, 人間工学 42, 2006）。一部にある158cmの低いつり革は入れていません。</p>
-</section>
-
-<section class="tint" aria-labelledby="h-force"><div class="wrap">
-  <h2 id="h-force">押される力が<em>3割減</em></h2>
-  <p>車両1両をコンピュータの中に作り、267人を乗せて揺らしました。灰色が今のつり革、青が天井の網です。</p>
-  <dl class="bars">
-    <div><dt>押される力<small>みんなの平均</small></dt><dd><i></i><b style="--w:70.4%"></b><span>3割減</span></dd></div>
-    <div><dt>押される力<small>一番押される1割の人</small></dt><dd><i></i><b style="--w:79.9%"></b><span>2割減</span></dd></div>
-    <div><dt>急ブレーキでよろける人</dt><dd><i></i><b style="--w:31%"></b><span>3分の1</span></dd></div>
-  </dl>
-  <p class="note">混雑率150%、今のつり革は150個（高さ158〜180cm）。よろける人だけは、どちらも110か所での計算。実物では測っていません。</p>
-</div></section>
-
-<section class="wrap" aria-labelledby="h-why">
-  <h2 id="h-why">なぜ<em>網目</em>なのか</h2>
-  <div class="three">
-    <figure><img src="img/sponge.webp" width="600" height="620" loading="lazy" alt="かごの形をした深海の海綿の線画"><figcaption><b>深海の海綿</b>細いガラスの骨でできたかご。折れ曲がりにくい網目を持つ。</figcaption></figure>
-    <figure><img src="img/net.webp" width="600" height="620" loading="lazy" alt="四角の中に斜めの骨が入った網"><figcaption><b>天井の網</b>海綿の網目を、横揺れに強く並べ替えた。</figcaption></figure>
-    <figure><img src="img/umbrella.webp" width="600" height="620" loading="lazy" alt="骨を青く塗った傘"><figcaption><b>忘れ物の傘</b>持ち主に戻らない傘の骨を、網の材料に使う。</figcaption></figure>
+  <div>
+    <noscript><p>この図を動かすには JavaScript が必要です。つり革（163cm）が楽なのは身長およそ156〜181cm、網はおよそ148cmからです。</p></noscript>
+    <p class="note">楽につかめる高さを、身長の90〜105%として判定（斉藤ら, 人間工学 42, 2006）。一部にある158cmの低いつり革は入れていません。</p>
   </div>
-  <p>同じ骨の量で比べると、四角だけの網より<strong>5倍以上</strong>揺れにくい計算です。短い骨をつないで作れるので、傘の骨が使えます。</p>
-  <p class="note">海綿の網目：Fernandes ら, Nature Materials 20, 2021。東京の忘れ物の傘は年に約33万本、持ち主に戻るのは1.4%（警視庁「遺失物取扱状況（令和7年中）」）。</p>
-</section>
+</div></section>
 
-<section class="tint" aria-labelledby="h-where"><div class="wrap">
-  <h2 id="h-where">1両に118か所</h2>
-  <p>縦に3列、ドアの前にも8か所。手や顔が届く所は、燃えにくいゴムで包みます。</p>
+<section class="sec dark" aria-labelledby="h-force" id="force"><div class="wrap split">
+  <h2 id="h-force">押される力が<br><em>3割減</em></h2>
+  <div>
+    <p class="body">車両1両をコンピュータの中に作り、267人を乗せて揺らしました。</p>
+    <p class="key"><span>今のつり革</span><span>天井の網</span></p>
+    <dl class="bars">
+      <div><dt>押される力<small>みんなの平均</small></dt><dd class="v">3割減</dd><dd class="g" aria-hidden="true"><i></i><b style="--w:70.4%"></b></dd></div>
+      <div><dt>押される力<small>一番押される1割の人</small></dt><dd class="v">2割減</dd><dd class="g" aria-hidden="true"><i></i><b style="--w:79.9%"></b></dd></div>
+      <div><dt>急ブレーキでよろける人</dt><dd class="v">3分の1</dd><dd class="g" aria-hidden="true"><i></i><b style="--w:31%"></b></dd></div>
+    </dl>
+    <p class="note">混雑率150%、今のつり革は150個（高さ158〜180cm）。よろける人だけは、どちらも110か所での計算。実物では測っていません。</p>
+  </div>
+</div></section>
+
+<section class="sec" aria-labelledby="h-why"><div class="wrap split">
+  <h2 id="h-why">なぜ<em>網目</em><span class="nb">なのか</span></h2>
+  <div>
+    <ol class="steps">
+      <li><img src="img/sponge.webp" width="600" height="620" loading="lazy" alt="かごの形をした深海の海綿の線画"><p><b>深海の海綿</b>細いガラスの骨でできたかご。折れ曲がりにくい網目を持つ。</p></li>
+      <li><img src="img/net.webp" width="600" height="620" loading="lazy" alt="四角の中に斜めの骨が入った網"><p><b>天井の網</b>海綿の網目を、横揺れに強く並べ替えた。</p></li>
+      <li><img src="img/umbrella.webp" width="600" height="620" loading="lazy" alt="骨を青く塗った傘"><p><b>忘れ物の傘</b>持ち主に戻らない傘の骨を、網の材料に使う。</p></li>
+    </ol>
+    <p>同じ骨の量で比べると、四角だけの網より<strong>5倍以上</strong>揺れにくい計算です。短い骨をつないで作れるので、傘の骨が使えます。</p>
+    <p class="note">海綿の網目：Fernandes ら, Nature Materials 20, 2021。東京の忘れ物の傘は年に約33万本、持ち主に戻るのは1.4%（警視庁「遺失物取扱状況（令和7年中）」）。</p>
+  </div>
+</div></section>
+
+<section class="sec mist" aria-labelledby="h-where">
+  <div class="wrap split">
+    <h2 id="h-where">1両に<span class="nb">118か所</span></h2>
+    <div><p class="body">縦に3列、ドアの前にも8か所。手や顔が届く所は、燃えにくいゴムで包みます。</p></div>
+  </div>
   <div class="scroll" tabindex="0" role="group" aria-label="1両を上から見た図（横に動かせます）"><img src="img/top.webp" width="1800" height="290" loading="lazy" alt="1両を上から見た図。網の先が縦に3列と、ドアの前に8か所並ぶ"></div>
-</div></section>
-
-<section class="wrap" aria-labelledby="h-lift">
-  <h2 id="h-lift">弱点は、乗り降り</h2>
-  <p>網が頭に近いので、そのままだと1駅で約4秒遅くなります。そこで、駅に着くと網ごと18cm持ち上げます。</p>
-  <figure class="lift">
-    <svg id="lift" viewBox="0 0 340 236" role="img" aria-label="網の下に立つ人たち"></svg>
-    <figcaption><button id="lift-btn" type="button">駅に着く</button><span id="lift-msg" aria-live="polite">走行中：網の先は155cm</span></figcaption>
-  </figure>
-  <p>持ち上げれば、乗り降りは今のつり革と同じくらいの速さに戻る計算です。</p>
 </section>
 
-<section class="tint" aria-labelledby="h-sd"><div class="wrap">
-  <h2 id="h-sd">乗れる、の先へ</h2>
-  <p>SDGsの交通の指標は、駅や停留所まで歩いて行けるかを中心に測っています。私たちは、その先の「乗っていられるか」を考えました。</p>
-  <ul class="sd">
-    <li><b>社会</b>背が低くてもつかまれる。身長155cm未満でつかまれない人は、6割から1割未満に。</li>
-    <li><b>環境</b>持ち主に戻らない傘を、捨てずに網の骨にする。</li>
-    <li><b>経済</b>作り方を公開し、その国の材料と人の手で作れるようにする。</li>
-  </ul>
-  <h3>1両から、世界の混む電車へ</h3>
-  <p>まず1両で試し、効いたら混む路線へ。ほかの国では、網は同じまま、先の高さをその国の背に合わせます。バングラデシュなら150cm。つかむ所が高すぎる女性は、8割から1割未満に減る計算です。</p>
-  <p class="note">交通の指標：国連 SDG 指標メタデータ 11.2.1。女性の身長：Subramanian ら, PLoS ONE 6, 2011。実現には、燃えにくさの基準、点検、傘を集めるしくみが必要です。</p>
+<section class="sec" aria-labelledby="h-lift"><div class="wrap split">
+  <h2 id="h-lift">弱点は、<br>乗り降り</h2>
+  <div>
+    <p class="body">網が頭に近いので、そのままだと1駅で約4秒遅くなります。そこで、駅では網ごと18cm持ち上げる案を考えました。</p>
+    <figure class="lift">
+      <svg id="lift" viewBox="0 0 340 236" role="img" aria-label="網の下に立つ人たち"></svg>
+      <figcaption><button id="lift-btn" type="button">駅に着く</button><span id="lift-msg" aria-live="polite">走行中：網の先は155cm</span></figcaption>
+    </figure>
+    <p>持ち上げれば、乗り降りは今のつり革と同じくらいの速さに戻る計算です。</p>
+    <p>天井に上げ下げする設備には前例があります。京阪電車の5000系は、混む時間に座席を天井へしまい、空いている時間に下ろしていました。</p>
+    <p class="note">前例：<a href="https://www.keihan.co.jp/brand/report/report-48">京阪電気鉄道 公式サイト</a>。人がつかんでいる時の安全な動かし方は、これから考える所です。</p>
+  </div>
 </div></section>
 
-<section class="wrap end" aria-labelledby="h-more">
-  <h2 id="h-more">計算の中身も公開</h2>
-  <p>うまくいかなかった案も、間違えて直した所も、そのまま残しています。</p>
+<section class="sec mist" aria-labelledby="h-sd"><div class="wrap split">
+  <h2 id="h-sd">乗れる、<br>の先へ</h2>
+  <div>
+    <p class="body">SDGsの交通の指標は、駅や停留所まで歩いて行けるかを中心に測っています。私たちは、その先の「乗っていられるか」を考えました。</p>
+    <ul class="sd">
+      <li><b>社会</b><span>背が低くてもつかまれる。身長155cm未満でつかまれない人は、6割から1割未満に。</span></li>
+      <li><b>環境</b><span>持ち主に戻らない傘を、捨てずに網の骨にする。</span></li>
+      <li><b>経済</b><span>作り方を公開し、その国の材料と人の手で作れるようにする。</span></li>
+    </ul>
+    <h3>1両から、<span class="nb">世界の混む電車へ</span></h3>
+    <p>まず1両で試し、効いたら混む路線へ。ほかの国では、網は同じまま、先の高さをその国の背に合わせます。バングラデシュなら150cm。つかむ所が高すぎる女性は、8割から1割未満に減る計算です。</p>
+    <p class="note">交通の指標：国連 SDG 指標メタデータ 11.2.1。女性の身長：Subramanian ら, PLoS ONE 6, 2011。実現には、燃えにくさの基準、点検、傘を集めるしくみが必要です。</p>
+  </div>
+</div></section>
+
+<section class="sec dark end" aria-labelledby="h-more"><div class="wrap">
+  <h2 id="h-more">計算の中身も<span class="nb">公開</span></h2>
+  <p class="body">うまくいかなかった案も、間違えて直した所も、そのまま残しています。</p>
   <a class="big" href="https://github.com/hajimedayo328/ceiling-net-crowded-train">GitHubで計算を見る</a>
   <ul class="links">
     <li><a href="https://github.com/hajimedayo328/ceiling-net-crowded-train#主な結果今のつり革との比べ">結果の一覧</a></li>
     <li><a href="https://github.com/hajimedayo328/ceiling-net-crowded-train/blob/main/docs/REFERENCES.md">参考にした文献</a></li>
     <li><a href="https://github.com/hajimedayo328/ceiling-net-crowded-train#限界">この計算の限界</a></li>
   </ul>
-</section>
+  <footer>踏ん張らなくていい満員電車　Team D</footer>
+</div></section>
 
 </main>
-<footer class="wrap">踏ん張らなくていい満員電車　Team D</footer>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
