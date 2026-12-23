@@ -100,6 +100,11 @@ input[type=range]::-moz-range-thumb { width:18px; height:18px; border-radius:50%
 .lead .photo { margin-block:48px 0; }
 @media (min-width:860px) { .lead .photo img { aspect-ratio:21/10; object-position:50% 60%; } }
 
+.photo figcaption b { margin-right:.8em; color:var(--ink); }
+.dots { list-style:none; padding:0; margin-top:20px; display:flex; flex-wrap:wrap; gap:6px 24px; font-size:.9rem; color:var(--ink-2); }
+.dots li { display:flex; align-items:center; gap:9px; white-space:nowrap; }
+.dots li::before { content:""; width:12px; height:12px; border-radius:50%; background:var(--blue); }
+.dots li:nth-child(2)::before { background:var(--sky); } .dots li:nth-child(n+3)::before { width:22px; border-radius:0; background:var(--line); } .dots li:nth-child(4)::before { height:6px; background:var(--deep); }
 .scroll { overflow-x:auto; margin-top:40px; padding:22px var(--gut); background:var(--paper); border-block:1px solid var(--line); }
 .scroll img { width:max(860px,100%); max-width:none; }
 
