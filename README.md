@@ -97,6 +97,18 @@ python -X utf8 confirm_doortip.py
 - 多くの計算は `multiprocessing.Pool(4)` を使い、1本に数十分〜数時間かかります。
 - 5MB を超える生データ（14個）は入れていません。同じスクリプトを回し直すと、同じ乱数の種から作り直せます。
 
+## ホームページの写真
+
+ウィキメディア・コモンズの写真を、縮小・切り抜きして使っています。権利は撮影者にあり、下の条件で使えます。
+
+| ファイル | 撮影者と元のページ | ライセンス |
+|---|---|---|
+| `docs/img/photo-crowd.webp` | [Tim Adams](https://commons.wikimedia.org/wiki/File:Tokyo_metro_at_rush_hour.png) | CC BY 3.0 |
+| `docs/img/photo-strap.webp` | [MaedaAkihiko](https://commons.wikimedia.org/wiki/File:JRE_Saha-E235-4627_Inside.jpg) | CC0 |
+| `docs/img/photo-umbrella.webp` | [Paul Keller](https://commons.wikimedia.org/wiki/File:Found_umbrellas_(1555767152).jpg) | CC BY 2.0 |
+| `docs/img/photo-keihan.webp` | [さりと](https://commons.wikimedia.org/wiki/File:Keihan_5000_series_interior_%E5%BA%A7%E5%B8%AD%E6%98%87%E9%99%8D%E3%82%B7%E3%83%BC%E3%83%B3.jpg) | CC BY-SA 4.0 |
+| `docs/img/photo-mumbai.webp` | [Everhard van Eimeren](https://commons.wikimedia.org/wiki/File:Mumbai_Suburban_Railway_passengers_hanging_off_doors_Mumbai_India_17Aug2006.jpg) | CC BY-SA 4.0 |
+
 ## 訂正（2026-12-22）
 
 天井の網の模様を、ずっと「海綿の模様」と呼んでいましたが、**本物の海綿の模様とは違っていました**。論文［文83］の形をコードに写すときの間違いです。

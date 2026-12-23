@@ -94,6 +94,12 @@ input[type=range]::-moz-range-thumb { width:18px; height:18px; border-radius:50%
 .duo + h3, p + h3 { margin-top:56px; }
 @media (max-width:859px) { h2 + div > h3:first-child { margin-top:36px; } }
 
+/* 実際の写真 */
+.photo { margin-block:36px; } .photo img { width:100%; aspect-ratio:3/2; object-fit:cover; }
+.photo figcaption { margin-top:10px; font-size:.86rem; line-height:1.7; color:var(--ink-2); } .photo small { display:block; font-size:.76rem; }
+.lead .photo { margin-block:48px 0; }
+@media (min-width:860px) { .lead .photo img { aspect-ratio:21/10; object-position:50% 60%; } }
+
 .scroll { overflow-x:auto; margin-top:40px; padding:22px var(--gut); background:var(--paper); border-block:1px solid var(--line); }
 .scroll img { width:max(860px,100%); max-width:none; }
 
