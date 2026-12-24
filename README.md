@@ -133,7 +133,7 @@ python -X utf8 confirm_doortip.py
 |---|---|---|
 | `docs/img/photo-crowd.webp` | [Tim Adams](https://commons.wikimedia.org/wiki/File:Tokyo_metro_at_rush_hour.png) | CC BY 3.0 |
 | `docs/img/photo-strap.webp` | [MaedaAkihiko](https://commons.wikimedia.org/wiki/File:JRE_Saha-E235-4627_Inside.jpg) | CC0 |
-| `docs/img/photo-umbrella.webp` | [David Pursehouse](https://commons.wikimedia.org/wiki/File:Umbrellas_%284641623901%29.jpg) | CC BY 2.0 |
+| `docs/img/photo-umbrella.webp` | [Daniel Rubio](https://commons.wikimedia.org/wiki/File:%E5%96%84%E6%84%8F%E3%81%AE%E5%82%98_%282103710189%29.jpg) | CC BY-SA 2.0 |
 | `docs/img/photo-keihan.webp` | [さりと](https://commons.wikimedia.org/wiki/File:Keihan_5000_series_interior_%E5%BA%A7%E5%B8%AD%E6%98%87%E9%99%8D%E3%82%B7%E3%83%BC%E3%83%B3.jpg) | CC BY-SA 4.0 |
 | `docs/img/photo-mumbai.webp` | [Everhard van Eimeren](https://commons.wikimedia.org/wiki/File:Mumbai_Suburban_Railway_passengers_hanging_off_doors_Mumbai_India_17Aug2006.jpg) | CC BY-SA 4.0 |
 | `docs/img/photo-bus.webp` | [bangdoll](https://commons.wikimedia.org/wiki/File:%E8%B7%AF%E7%B7%9A%E3%83%90%E3%82%B9%E8%BB%8A%E5%86%85_2017_%2833108377202%29.jpg) | CC BY-SA 2.0 |
