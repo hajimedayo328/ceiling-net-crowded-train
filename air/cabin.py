@@ -29,6 +29,8 @@ class Par:
     t_face: float = 26.0     # FACE で出す空気の温度
     extra: str = ""          # 2026-12-18 持ち手の空気の抵抗を足す（obstacle.py）："" なし／NET 天井の網／PIPE 鋼のパイプ
     ret: str = "TOP"         # 2026-12-23 吸う場所："TOP" 天井の真ん中（今）／"FLOOR" 両側の座席の下。NOW・TOP・FACE 系だけで使う
+    rack_n: int = 2          # 2026-12-24 荷棚の下の口の高さ（セル数、1セル4cm）。前の計算は2＝8cm
+    rack_z: float = 1.60     # 同じ口の真ん中の高さ m
 
 
 def people(p: Par) -> list[dict]:
@@ -102,10 +104,10 @@ def run(p: Par, trace=None) -> dict:
             nz_cells.append((j, k0, q1/2/h))
     rk = []
     if q_rack:
-        k0, v = int(1.60/h), q_rack/2/(2*h)                              # 高さ1.60m、口の高さ8cm、壁から34cm（仮定）
+        n_r = p.rack_n; k0, v = int(p.rack_z/h), q_rack/2/(n_r*h); kr = slice(k0-n_r//2, k0-n_r//2+n_r)                              # 高さ1.60m、口の高さ8cm、壁から34cm（仮定）
         for j, face_j, sg in ((int(0.34/h), int(0.34/h)+1, 1), (ny-1-int(0.34/h), ny-1-int(0.34/h), -1)):
-            src[j, k0-1:k0+1] += q_rack/4/h**2
-            rk.append((face_j, slice(k0-1, k0+1), sg, v))
+            src[j, kr] += q_rack/2/n_r/h**2
+            rk.append((face_j, kr, sg, v))
     if tube:
         tm3 = ((np.abs(y-.75) < .05) | (np.abs(y-1.4) < .05) | (np.abs(y-2.05) < .05))[:, None] & ((z > 1.45) & (z < 1.905))[None]
         src[tm3] = tube/(tm3.sum()*h*h)

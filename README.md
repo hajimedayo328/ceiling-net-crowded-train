@@ -60,7 +60,7 @@
 - 人の体、温度、前後の空気の混ざりは入れていません。風の広がり方の係数は仮定です。上の表の「−18%」は、天井の3割を車両全体に出す形の値で、この割合では計算し直していません。
 
 - 弱点は、通路の真ん中に届きにくいことです。網の先からも風を出す案を考えていますが、荷棚・床下と組み合わせた計算はまだしていません。
-- 顔に当たる風が強すぎる人が出るので、吹き出し口はもっと広くする必要があります。
+- 顔に当たる風を弱めるため、荷棚の下の口は高さ16cmにします。8cmと比べて、息の減り方は同じで（どちらも−18%）、顔に当たる一番強い風が秒速0.27mから0.19mに下がりました（[air/EXPLORE_slot.txt](air/EXPLORE_slot.txt)、探索、6通り）。
 
 ### 提案2：天井の網（今のつり革との比べ）
 
@@ -104,7 +104,7 @@
 | `diag_door.py` | ドア1か所の乗り降り（降りる人が出て、乗る人が入るまでの時間） |
 | `air/cabin.py` | 車内の断面の空気の流れと、吐いた息の広がり |
 | `air/confirm_rack.py`・`air/confirm_rackfl.py`・`air/confirm_ret.py` | 荷棚の下から出す・床下を足す・吸う場所を下にする計算 |
-| `air/diag_spacing.py`・`fig_site_air.py` | 吹き出し口の間隔と風の割りふり、その図 |
+| `air/diag_spacing.py`・`air/diag_slot.py`・`fig_site_air.py` | 吹き出し口の間隔・高さと風の割りふり、その図 |
 | `PREREGISTER_*.md` → `confirm_*.py` → `RESULTS_*.md` | 事前登録した確認の実験（H1〜H65） |
 | `diag_*.py` → `EXPLORE_*.txt` | 探索の計算 |
 | `fig_*.py` → `figures/` | 絵 |
@@ -133,9 +133,12 @@ python -X utf8 confirm_doortip.py
 |---|---|---|
 | `docs/img/photo-crowd.webp` | [Tim Adams](https://commons.wikimedia.org/wiki/File:Tokyo_metro_at_rush_hour.png) | CC BY 3.0 |
 | `docs/img/photo-strap.webp` | [MaedaAkihiko](https://commons.wikimedia.org/wiki/File:JRE_Saha-E235-4627_Inside.jpg) | CC0 |
-| `docs/img/photo-umbrella.webp` | [Paul Keller](https://commons.wikimedia.org/wiki/File:Found_umbrellas_(1555767152).jpg) | CC BY 2.0 |
+| `docs/img/photo-umbrella.webp` | [David Pursehouse](https://commons.wikimedia.org/wiki/File:Umbrellas_%284641623901%29.jpg) | CC BY 2.0 |
 | `docs/img/photo-keihan.webp` | [さりと](https://commons.wikimedia.org/wiki/File:Keihan_5000_series_interior_%E5%BA%A7%E5%B8%AD%E6%98%87%E9%99%8D%E3%82%B7%E3%83%BC%E3%83%B3.jpg) | CC BY-SA 4.0 |
 | `docs/img/photo-mumbai.webp` | [Everhard van Eimeren](https://commons.wikimedia.org/wiki/File:Mumbai_Suburban_Railway_passengers_hanging_off_doors_Mumbai_India_17Aug2006.jpg) | CC BY-SA 4.0 |
+| `docs/img/photo-bus.webp` | [bangdoll](https://commons.wikimedia.org/wiki/File:%E8%B7%AF%E7%B7%9A%E3%83%90%E3%82%B9%E8%BB%8A%E5%86%85_2017_%2833108377202%29.jpg) | CC BY-SA 2.0 |
+| `docs/img/photo-airport.webp` | [David McKelvey](https://commons.wikimedia.org/wiki/File:Cobus_Airport_Apron_Bus,_Suvarnabhumi_Airport,_Bangkok_-_Flickr_-_David_McKelvey.jpg) | CC BY 2.0 |
+| `docs/img/photo-tram.webp` | [Pacopac](https://commons.wikimedia.org/wiki/File:File-Interior_of_Porto_tram_in_2019.jpg) | CC BY-SA 4.0 |
 
 ## 訂正（2026-12-22）
 
