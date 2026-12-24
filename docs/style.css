@@ -42,9 +42,11 @@ a:hover { text-decoration-thickness:2px; }
 /* 最初の画面：深海 */
 .hero { position:relative; padding-top:clamp(28px,6vw,72px); overflow:hidden; }
 .hero .wrap { position:relative; z-index:1; }
-.sponge { width:min(104vw,560px); height:min(92vw,460px); object-fit:cover; object-position:50% 17%; margin:calc(-1 * clamp(28px,6vw,72px)) -26vw 0 auto; max-width:none; -webkit-mask-image:linear-gradient(#000 45%,transparent 96%); mask-image:linear-gradient(#000 45%,transparent 96%); }
+.sponge { width:min(104vw,560px); height:min(92vw,460px); position:relative; margin:calc(-1 * clamp(28px,6vw,72px)) -26vw 0 auto; max-width:none; -webkit-mask-image:linear-gradient(#000 45%,transparent 96%); mask-image:linear-gradient(#000 45%,transparent 96%); }
 @keyframes surface { from { opacity:.4; transform:translateY(36px); } }
 .sponge { animation:surface 1.8s var(--ease); }
+.sponge img { position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:50% 17%; will-change:transform; }
+.sponge img:first-child { -webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent); mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent); }
 h1 { margin-top:-46px; position:relative; color:#fff; font-size:clamp(2.4rem,calc((100vw - 40px) / 6.4),4.4rem); line-height:1.32; letter-spacing:-.03em; white-space:nowrap; }
 .car { position:relative; height:240px; margin-top:44px; }
 .car img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
@@ -143,7 +145,8 @@ footer { margin-top:clamp(56px,9vw,112px); padding-top:22px; border-top:1px soli
 @media (min-width:860px) {
   .hero { min-height:min(100svh,900px); display:flex; flex-direction:column; justify-content:space-between; padding-top:0; }
   .hero .wrap { padding-block:clamp(72px,11vh,130px) 48px; }
-  .sponge { position:absolute; top:0; right:-3vw; width:clamp(420px,46vw,680px); height:100%; margin:0; object-position:50% 20%; -webkit-mask-image:linear-gradient(#000 60%,transparent); mask-image:linear-gradient(#000 60%,transparent); }
+  .sponge { position:absolute; top:0; right:-3vw; width:clamp(420px,46vw,680px); height:100%; margin:0; -webkit-mask-image:linear-gradient(#000 60%,transparent); mask-image:linear-gradient(#000 60%,transparent); }
+  .sponge img { object-position:50% 20%; }
   h1 { margin-top:0; font-size:clamp(3.6rem,7vw,6.6rem); }
   .car { height:clamp(300px,34vw,520px); margin-top:0; }
   .car img { object-position:center top; }
