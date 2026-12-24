@@ -104,6 +104,7 @@
 | `diag_door.py` | ドア1か所の乗り降り（降りる人が出て、乗る人が入るまでの時間） |
 | `air/cabin.py` | 車内の断面の空気の流れと、吐いた息の広がり |
 | `air/confirm_rack.py`・`air/confirm_rackfl.py`・`air/confirm_ret.py` | 荷棚の下から出す・床下を足す・吸う場所を下にする計算 |
+| `fig_site_hero.py` | ホームページの先頭の絵（網と空気の流れ。矢印は向きだけで、速さや量は表さない） |
 | `air/diag_spacing.py`・`air/diag_slot.py`・`fig_site_air.py` | 吹き出し口の間隔・高さと風の割りふり、その図 |
 | `PREREGISTER_*.md` → `confirm_*.py` → `RESULTS_*.md` | 事前登録した確認の実験（H1〜H65） |
 | `diag_*.py` → `EXPLORE_*.txt` | 探索の計算 |

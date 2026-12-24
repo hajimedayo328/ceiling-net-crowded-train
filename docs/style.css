@@ -46,7 +46,8 @@ a:hover { text-decoration-thickness:2px; }
 @keyframes surface { from { opacity:.4; transform:translateY(36px); } }
 .sponge { animation:surface 1.8s var(--ease); }
 h1 { margin-top:-46px; position:relative; color:#fff; font-size:clamp(2.4rem,calc((100vw - 40px) / 6.4),4.4rem); line-height:1.32; letter-spacing:-.03em; white-space:nowrap; }
-.car { width:100%; height:240px; object-fit:cover; margin-top:44px; }
+.car { position:relative; height:240px; margin-top:44px; }
+.car img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .lead { padding-block:clamp(56px,9vw,112px) 0; }
 .lead .serif { font-size:clamp(1.5rem,6.4vw,2.6rem); line-height:1.6; max-width:none; }
 .lead p + p { margin-top:22px; }
@@ -144,7 +145,8 @@ footer { margin-top:clamp(56px,9vw,112px); padding-top:22px; border-top:1px soli
   .hero .wrap { padding-block:clamp(72px,11vh,130px) 48px; }
   .sponge { position:absolute; top:0; right:-3vw; width:clamp(420px,46vw,680px); height:100%; margin:0; object-position:50% 20%; -webkit-mask-image:linear-gradient(#000 60%,transparent); mask-image:linear-gradient(#000 60%,transparent); }
   h1 { margin-top:0; font-size:clamp(3.6rem,7vw,6.6rem); }
-  .car { height:clamp(300px,34vw,520px); object-position:center top; margin-top:0; }
+  .car { height:clamp(300px,34vw,520px); margin-top:0; }
+  .car img { object-position:center top; }
   .split { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); gap:clamp(40px,6vw,96px); }
   .split > div > :first-child { margin-top:0; }
   .split h2 { position:sticky; top:104px; align-self:start; }
